@@ -11,18 +11,18 @@ import { cls } from '@/components/paper/paperStyles';
 const UI = {
   en: {
     back: 'Back to Procedures',
-    alt: 'Illustration from the MyHealth Haven film: a Health Navigator lays out the pieces of a care plan on a table.',
+    alt: 'Illustration from the MyHealth Haven film: a Health Navigator with a bright idea beside a care tracker, where the next step lights up.',
   },
   es: {
     back: 'Volver a Procedimientos',
-    alt: 'Ilustración de la película de MyHealth Haven: una Health Navigator acomoda sobre una mesa las piezas de un plan de atención.',
+    alt: 'Ilustración de la película de MyHealth Haven: una Health Navigator con una idea junto a un registro de atención, donde se ilumina el siguiente paso.',
   },
 };
 
 /*
  * The placeholder for a procedure's own page (/procedures/<slug>), as one calm
- * sheet of paper: the site's "coming soon" words beside the film's quiet, ready
- * treatment room, the way home, and the way back to the procedures index. The
+ * sheet of paper: the site's "coming soon" words beside the film's care tracker,
+ * its next step lighting up, the way home, and the way back to the procedures index. The
  * sheet fills the screen, as the old placeholder did.
  */
 const ComingSoon = () => {

@@ -12,8 +12,8 @@ import { labelsFor } from './labels';
 const EMPHASIS_FROM = { en: ' a structured', es: ' un recorrido' };
 
 /*
- * The opening sheet: the film frame of the route from home to the hospital laid
- * out over a map, beside the title, the lead and the first step (/schedule).
+ * The opening sheet: the film frame of the patient's route, from a first consult
+ * to care in Cancún and home again, beside the title, the lead and the first step (/schedule).
  * As in the kit's hero, the underlined half starts its own line; each half is
  * balanced on its own so neither leaves a single word behind (the Spanish title
  * is long). The text column is a little wider than the kit default (.mt-hero).

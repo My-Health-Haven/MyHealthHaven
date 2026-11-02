@@ -107,11 +107,11 @@ const COPY = {
    new-tab hint for screen readers */
 const UI = {
   en: {
-    alt: 'Illustration from the MyHealth Haven film: a patient and her Health Navigator stand side by side among three care scenes: a video call, a treatment chair with a clock, and a path through the countryside.',
+    alt: 'Illustration from the MyHealth Haven film: a Health Navigator stays with the patient before, during and after her care.',
     readDoc: 'See what it covers',
   },
   es: {
-    alt: 'Ilustración de la película de MyHealth Haven: una paciente y su Health Navigator, una al lado de la otra, entre tres escenas de atención: una videollamada, un sillón de tratamiento con un reloj y un camino por el campo.',
+    alt: 'Ilustración de la película de MyHealth Haven: una Health Navigator acompaña a la paciente antes, durante y después de su atención.',
     readDoc: 'Vea qué incluye',
   },
 };

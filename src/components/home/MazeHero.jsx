@@ -11,11 +11,12 @@ import { display } from '@/components/paper/fonts';
  * the brand's tagline, "Made in America, Made Better in Mexico."
  *
  * The page borrows the world of the brand's own film (public/my-health-haven.mp4,
- * 1:52): cream paper, felt-cut shapes, a patient lost in a maze of gray paths
- * and a guide who finds the one teal path to the hospital. The two stills in
- * public/hero/ come from ONE fixed shot of that film (0:56.5, the maze; 0:58.5,
- * the path drawn), so the soft left-to-right reveal on load never doubles the
- * picture: only the path appears, and the guide turns her head, as in the film.
+ * 1:54): the patient ("You") lost in a maze of unreadable signs, and her Health
+ * Navigator waiting at the exit, who lights up the one teal route between them
+ * (0:57-1:02). The two stills in public/hero/ are ONE frame of that shot, rendered
+ * from the film's source with and without the route (the film cuts away before
+ * the route is fully lit), so the soft left-to-right reveal on load never doubles
+ * the picture: only the route appears.
  *
  * The film always plays whole: Watch swaps the stills for the video in the same
  * exact 16:9 window, with sound and controls, and nothing laid over it. The
@@ -38,12 +39,12 @@ const COPY = {
     sub: 'Accredited hospitals, all-in estimates, and a bilingual Health Navigator™ with you from your first call to your recovery at home.',
     primary: 'Schedule a free consultation',
     watch: 'Watch the story',
-    playStill: 'Play the MyHealth Haven story, 1 minute 52 seconds',
+    playStill: 'Play the MyHealth Haven story, 1 minute 54 seconds',
     close: 'Close the video',
     savings: '30–60% below U.S. list prices',
     estimate: 'Get a free cost estimate',
-    still: 'Illustration from the MyHealth Haven film: a guide shows a patient the one clear path through a maze to the hospital.',
-    video: 'The MyHealth Haven story, 1 minute 52 seconds',
+    still: 'Illustration from the MyHealth Haven film: one clear route leads a patient through a maze of unreadable signs to her Health Navigator, waiting at the exit.',
+    video: 'The MyHealth Haven story, 1 minute 54 seconds',
   },
   es: {
     before: 'Hecho en América,',
@@ -52,12 +53,12 @@ const COPY = {
     sub: 'Hospitales acreditados, presupuestos con todo incluido y un Health Navigator™ bilingüe con usted desde su primera llamada hasta su recuperación en casa.',
     primary: 'Agende una consulta gratis',
     watch: 'Vea la historia',
-    playStill: 'Reproducir la historia de MyHealth Haven, 1 minuto 52 segundos',
+    playStill: 'Reproducir la historia de MyHealth Haven, 1 minuto 54 segundos',
     close: 'Cerrar el video',
     savings: '30–60% menos que los precios de lista en EE. UU.',
     estimate: 'Pida su presupuesto gratis',
-    still: 'Ilustración de la película de MyHealth Haven: una guía le muestra a una paciente el único camino claro del laberinto hasta el hospital.',
-    video: 'La historia de MyHealth Haven, 1 minuto 52 segundos',
+    still: 'Ilustración de la película de MyHealth Haven: un solo camino claro lleva a una paciente por un laberinto de letreros ilegibles hasta su Health Navigator, que la espera en la salida.',
+    video: 'La historia de MyHealth Haven, 1 minuto 54 segundos',
   },
 };
 
@@ -74,15 +75,15 @@ const HERO_CSS = `
 .hh-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; visibility: hidden; }
 .hh-window.is-playing .hh-film { visibility: visible; }
 .hh-underline .hh-felt { filter: drop-shadow(0 2px 0 rgba(20,60,70,0.22)); }
-/* mask edge travels only across the path (x 37%..84% of the frame); outside
+/* mask edge travels only across the route (x 27%..71% of the frame); outside
    that span the two stills are identical, so the start and end look settled */
-@keyframes hh-wipe { from { -webkit-mask-position: 65.6% 0; mask-position: 65.6% 0; } to { -webkit-mask-position: 18.75% 0; mask-position: 18.75% 0; } }
+@keyframes hh-wipe { from { -webkit-mask-position: 71.9% 0; mask-position: 71.9% 0; } to { -webkit-mask-position: 28.1% 0; mask-position: 28.1% 0; } }
 @keyframes hh-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes hh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  /* the path is found left to right, as it is drawn in the film. Both stills
-     are the same film frame (the "before" one has the path recoloured to tile
-     grey), so only the path changes while the edge passes. */
+  /* the route is found left to right, as it is drawn in the film. Both stills
+     are the same film frame (the "before" one is rendered without the route),
+     so only the route changes while the edge passes. */
   .hh-path-found { -webkit-mask-image: linear-gradient(90deg, #000 46%, transparent 54%); mask-image: linear-gradient(90deg, #000 46%, transparent 54%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; animation: hh-wipe 2s cubic-bezier(.4,.1,.4,1) .5s both; }
   .hh-underline path { animation: hh-draw 1.1s cubic-bezier(.65,.05,.25,1) 1.5s both; }
   .hh-rise { animation: hh-rise .8s cubic-bezier(.2,.8,.2,1) both; }
@@ -213,12 +214,12 @@ export default function MazeHero() {
               >
                 <img className='hh-still' src='/hero/maze-before.webp' alt='' width={1600} height={900} fetchPriority='high' />
                 <img className='hh-still hh-path-found' src='/hero/maze-path.webp' alt={t.still} width={1600} height={900} />
-                {/* on the empty paper at the top left, clear of the two women */}
+                {/* on the empty space at the top left, above the maze */}
                 <span className='hh-play-badge absolute left-3 top-3 inline-flex items-center gap-2.5 rounded-full bg-[rgba(255,255,255,0.92)] py-1.5 pl-1.5 pr-3.5 text-[0.9375rem] font-semibold text-[#1b4560] shadow-[0_4px_14px_-6px_rgba(70,50,30,0.45)] sm:left-4 sm:top-4 sm:py-2 sm:pl-2 sm:pr-4'>
                   <span className='grid size-8 place-items-center rounded-full bg-[#00796b] text-white sm:size-9'>
                     <Play aria-hidden='true' className='size-4 translate-x-[1px] fill-current' />
                   </span>
-                  1:52
+                  1:54
                 </span>
               </button>
             )}

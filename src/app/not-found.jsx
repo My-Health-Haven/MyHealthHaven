@@ -13,12 +13,12 @@ const COPY = {
   en: {
     title: 'Page not found',
     home: 'Go Home',
-    alt: 'Illustration from the MyHealth Haven film: a patient stands in a maze of grey paths.',
+    alt: 'Illustration from the MyHealth Haven film: a patient stands alone in a maze of unreadable signs.',
   },
   es: {
     title: 'Página no encontrada',
     home: 'Ir al inicio',
-    alt: 'Ilustración de la película de MyHealth Haven: una paciente de pie en un laberinto de caminos grises.',
+    alt: 'Ilustración de la película de MyHealth Haven: una paciente, sola, en un laberinto de letreros ilegibles.',
   },
 };
 

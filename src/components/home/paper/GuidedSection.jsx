@@ -8,17 +8,17 @@ import { FilmWindow, Underlined } from '@/components/paper/parts';
 
 const ALT = {
   en: {
-    worry: 'Illustration from the MyHealth Haven film: a patient sits alone on her sofa under a tangled cloud of worry.',
-    guided: 'Illustration from the MyHealth Haven film: a Health Navigator lays out a written plan, a calendar and a phone for the patient, with the road to the hospital behind them.',
+    worry: 'Illustration from the MyHealth Haven film: records, calendars, tickets and forms swirl around a patient on her own, tangled in dashed lines.',
+    guided: 'Illustration from the MyHealth Haven film: a Health Navigator holds a checklist beside one clear route that takes the patient, step by step, to her care.',
   },
   es: {
-    worry: 'Ilustración de la película de MyHealth Haven: una paciente sola en su sofá bajo una nube enredada de preocupación.',
-    guided: 'Ilustración de la película de MyHealth Haven: una Health Navigator le presenta a la paciente un plan escrito, un calendario y un teléfono, con el camino al hospital detrás.',
+    worry: 'Ilustración de la película de MyHealth Haven: expedientes, calendarios, boletos y formularios giran alrededor de una paciente sola, enredados en líneas punteadas.',
+    guided: 'Ilustración de la película de MyHealth Haven: una Health Navigator sostiene una lista de pendientes junto a un solo camino claro que lleva a la paciente, paso a paso, hasta su atención.',
   },
 };
 
 /*
- * "Medical travel should not feel like a gamble": two rooms from the film side
+ * "Medical travel should not feel like a gamble": two frames from the film side
  * by side. Left, the patient alone with the problems (grey maze tiles); right,
  * the guided plan with what MyHealth Haven does (the teal path). The four
  * "what you can expect" points carry the full feature copy, so nothing from

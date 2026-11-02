@@ -12,22 +12,22 @@ const FRAMES = [
   {
     src: '/home/step-call.webp',
     alt: {
-      en: 'Illustration from the MyHealth Haven film: the patient talks with her Health Navigator on a video call from home.',
-      es: 'Ilustración de la película de MyHealth Haven: la paciente habla con su Health Navigator por videollamada desde casa.',
+      en: "Illustration from the MyHealth Haven film: the Health Navigator, wearing a headset, answers the patient's questions.",
+      es: 'Ilustración de la película de MyHealth Haven: la Health Navigator, con audífonos, responde las preguntas de la paciente.',
     },
   },
   {
     src: '/home/step-plan.webp',
     alt: {
-      en: 'Illustration from the MyHealth Haven film: the Health Navigator lays out the care plan, with the folder, calendar, hospital, home and map joined by one path.',
-      es: 'Ilustración de la película de MyHealth Haven: la Health Navigator arma el plan de atención, con la carpeta, el calendario, el hospital, la casa y el mapa unidos por un solo camino.',
+      en: "Illustration from the MyHealth Haven film: the Health Navigator presents the patient's next steps: consultation, travel plan and pre-op visit.",
+      es: 'Ilustración de la película de MyHealth Haven: la Health Navigator presenta los próximos pasos de la paciente: consulta, plan de viaje y visita preoperatoria.',
     },
   },
   {
     src: '/home/step-travel.webp',
     alt: {
-      en: 'Illustration from the MyHealth Haven film: the patient and her Health Navigator walk into the hospital together.',
-      es: 'Ilustración de la película de MyHealth Haven: la paciente y su Health Navigator entran juntas al hospital.',
+      en: 'Illustration from the MyHealth Haven film: one route links the first consultation, care in Cancún and the patient back home.',
+      es: 'Ilustración de la película de MyHealth Haven: un solo camino une la primera consulta, la atención en Cancún y el regreso de la paciente a casa.',
     },
   },
 ];

@@ -6,17 +6,17 @@
 export const LABELS = {
   en: {
     heroAlt:
-      'Illustration from the MyHealth Haven film: the route from home to the hospital, past the doctor, the paperwork and the calendar, laid out above a map of North America.',
+      "Illustration from the MyHealth Haven film: the patient's route, from a first consultation online to care in Cancún and a flight back home.",
     walkAlt:
-      'Illustration from the MyHealth Haven film: the patient and her Health Navigator walk side by side past a procedure room in the hospital.',
+      'Illustration from the MyHealth Haven film: a Health Navigator watches her patients climb a winding path toward a rising sun with a heart.',
     cancunMapAlt: 'Map showing flight path from USA to Cancún, Mexico',
     mapTitle: 'MyHealth Haven Operations Map',
   },
   es: {
     heroAlt:
-      'Ilustración de la película de MyHealth Haven: el camino de casa al hospital, pasando por la doctora, los documentos y el calendario, sobre un mapa de Norteamérica.',
+      'Ilustración de la película de MyHealth Haven: el recorrido de la paciente, de una primera consulta en línea a la atención en Cancún y el vuelo de regreso a casa.',
     walkAlt:
-      'Ilustración de la película de MyHealth Haven: la paciente y su Health Navigator caminan juntas frente a una sala de procedimientos del hospital.',
+      'Ilustración de la película de MyHealth Haven: una Health Navigator mira a sus pacientes subir por un camino sinuoso hacia un sol naciente con un corazón.',
     cancunMapAlt: 'Mapa que muestra la ruta de vuelo de EE.UU. a Cancún, México',
     mapTitle: 'Mapa de operaciones de MyHealth Haven',
   },

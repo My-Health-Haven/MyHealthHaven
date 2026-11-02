@@ -8,12 +8,13 @@ import { cls } from '@/components/paper/paperStyles';
 import { FilmWindow } from '@/components/paper/parts';
 
 const ALT = {
-  en: 'Illustration from the MyHealth Haven film: the patient hugs her Health Navigator, back home after her care.',
-  es: 'Ilustración de la película de MyHealth Haven: la paciente abraza a su Health Navigator, ya en casa después de su atención.',
+  en: 'Illustration from the MyHealth Haven film: the patient stands beside her Health Navigator, her journey followed all the way to recovery.',
+  es: 'Ilustración de la película de MyHealth Haven: la paciente junto a su Health Navigator, con su recorrido acompañado hasta la recuperación.',
 };
 
 /*
- * The last word: the film's closing hug beside the two ways to start. The
+ * The last word: the film's patient beside her Navigator, her journey tracked
+ * all the way to recovery, beside the two ways to start. The
  * window is the hero's mirror (picture left, words right), and the frame
  * settles from a slight zoom as it scrolls in.
  */

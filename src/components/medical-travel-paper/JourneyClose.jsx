@@ -9,8 +9,8 @@ import { FilmWindow } from '@/components/paper/parts';
 import { labelsFor } from './labels';
 
 /*
- * The last word: the timeline's conclusion beside the film frame of the patient
- * and her Health Navigator walking through the hospital together, and the old
+ * The last word: the timeline's conclusion beside the film frame of a Health
+ * Navigator watching her patients climb toward the sunrise, and the old
  * page's closing button to /schedule. Picture left, words right, as the home
  * closing; the frame settles from a slight zoom as it scrolls in.
  */

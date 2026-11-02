@@ -232,12 +232,12 @@ const Estimate = () => {
   const titleHead = titleWords.length > 2 ? titleWords.slice(0, -2).join(' ') : '';
   const titleTail = titleWords.length > 2 ? titleWords.slice(-2).join(' ') : titleWords.join(' ');
   const frameAlt = isSpanish
-    ? 'Ilustración de la película de MyHealth Haven: una paciente en un camino que une su casa, su doctora, un calendario y el hospital.'
-    : 'Illustration from the MyHealth Haven film: a patient on a road that links her home, her doctor, a calendar and the hospital.';
+    ? 'Ilustración de la película de MyHealth Haven: un puente de atención une la casa de la paciente con una clínica en México.'
+    : "Illustration from the MyHealth Haven film: a bridge of care joins the patient's home to a clinic in Mexico.";
 
   /*
    * Paper world (branch redesign/without-the-maze-hero): the form lies on a
-   * sheet of note paper beside the title, the road frame from the film under
+   * sheet of note paper beside the title, the care-bridge frame from the film under
    * the title (after the form on a phone). The form's state, validation,
    * honeypot, fetch and feedback above are unchanged.
    */

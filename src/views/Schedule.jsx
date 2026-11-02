@@ -7,7 +7,7 @@ import FormSheet from '@/components/estimate-paper/FormSheet';
 /*
  * Schedule, in the paper world of the home page (branch
  * redesign/without-the-maze-hero): the title and its lines beside the film
- * frame of the patient on a video call with her Navigator, then Google's live
+ * frame of the Navigator and her contact card, then Google's live
  * booking calendar seen through a window cut in a paper panel, across the full
  * width (straight after the words on a phone). The iframe is unchanged.
  */
@@ -19,8 +19,8 @@ const Schedule = () => {
   const titleHead = titleWords.slice(0, -1).join(' ');
   const titleTail = titleWords[titleWords.length - 1];
   const frameAlt = isSpanish
-    ? 'Ilustración de la película de MyHealth Haven: la paciente, en el sofá de su casa, en una videollamada con su Health Navigator y una doctora.'
-    : 'Illustration from the MyHealth Haven film: the patient, on the sofa at home, on a video call with her Health Navigator and a doctor.';
+    ? 'Ilustración de la película de MyHealth Haven: una Health Navigator sonriente junto a su tarjeta de contacto, con botones para llamarla o escribirle.'
+    : 'Illustration from the MyHealth Haven film: a smiling Health Navigator beside her contact card, with buttons to call or message her.';
 
   return (
     <PaperPage>

@@ -107,11 +107,11 @@ const COPY = {
    new-tab hint for screen readers */
 const UI = {
   en: {
-    alt: 'Illustration from the MyHealth Haven film: a clean, well-equipped clinic exam room with monitors, supplies and a treatment bed.',
+    alt: 'Illustration from the MyHealth Haven film: three physician profiles, each stamped vetted, beside a Health Navigator.',
     readDoc: 'See what it covers',
   },
   es: {
-    alt: 'Ilustración de la película de MyHealth Haven: un consultorio clínico limpio y bien equipado, con monitores, insumos y una camilla.',
+    alt: 'Ilustración de la película de MyHealth Haven: tres perfiles de médicos, cada uno con el sello de verificado, junto a una Health Navigator.',
     readDoc: 'Vea qué incluye',
   },
 };

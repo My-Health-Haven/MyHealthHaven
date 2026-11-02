@@ -118,12 +118,12 @@ const About = () => {
   const alt =
     language === 'es'
       ? {
-          hero: 'Ilustración de la película de MyHealth Haven: una Health Navigator rodeada de pacientes y familias de todas las edades.',
-          clinic: 'Ilustración de la película de MyHealth Haven: una paciente en una clínica mira los retratos de sus médicos.',
+          hero: 'Ilustración de la película de MyHealth Haven: una Health Navigator guía a sus pacientes por un camino sinuoso.',
+          clinic: 'Ilustración de la película de MyHealth Haven: médicos verificados sobre un hospital, una clínica y un laboratorio acreditados, cada uno con su sello, junto a una Health Navigator.',
         }
       : {
-          hero: 'Illustration from the MyHealth Haven film: a Health Navigator surrounded by patients and families of all ages.',
-          clinic: 'Illustration from the MyHealth Haven film: a patient in a clinic looks at the portraits of her doctors.',
+          hero: 'Illustration from the MyHealth Haven film: a Health Navigator guides her patients along a winding path.',
+          clinic: 'Illustration from the MyHealth Haven film: vetted physicians above an accredited hospital, clinic and lab, each with its seal, beside a Health Navigator.',
         };
 
   return (

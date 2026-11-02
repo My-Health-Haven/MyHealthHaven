@@ -20,14 +20,14 @@ const UI = {
   en: {
     about: 'About this procedure',
     countWord: (n) => (n === 1 ? 'procedure' : 'procedures'),
-    consultAlt: 'Illustration from the MyHealth Haven film: a doctor talks with a patient across her desk.',
-    labAlt: 'Illustration from the MyHealth Haven film: a lab technician looks through a microscope beside a rack of samples.',
+    consultAlt: 'Illustration from the MyHealth Haven film: a Health Navigator looks over three doctor profiles with a magnifying glass.',
+    labAlt: 'Illustration from the MyHealth Haven film: three badges, for quality, professionalism and clear communication, beside a Health Navigator.',
   },
   es: {
     about: 'Acerca de este procedimiento',
     countWord: (n) => (n === 1 ? 'procedimiento' : 'procedimientos'),
-    consultAlt: 'Ilustración de la película de MyHealth Haven: una doctora conversa con una paciente en su consultorio.',
-    labAlt: 'Ilustración de la película de MyHealth Haven: una técnica de laboratorio mira por un microscopio junto a una gradilla de muestras.',
+    consultAlt: 'Ilustración de la película de MyHealth Haven: una Health Navigator revisa con lupa los perfiles de tres médicos.',
+    labAlt: 'Ilustración de la película de MyHealth Haven: tres insignias, de calidad, profesionalismo y comunicación clara, junto a una Health Navigator.',
   },
 };
 

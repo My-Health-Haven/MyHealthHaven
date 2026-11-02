@@ -17,14 +17,14 @@ import { NAV_CSS } from '@/components/navigators-paper/navStyles';
 const UI = {
   en: {
     heroAlt:
-      "Illustration from the MyHealth Haven film: a laptop screen shows a Health Navigator's portrait beside the patient's journey, a path of stops from care to home.",
+      "Illustration from the MyHealth Haven film: a Health Navigator at the center of the patient's care, ringed by the patient, her travel, her home, her messages and her health.",
     play: 'Play the video Meet Your Health Navigator, 2 minutes 10 seconds',
     video: 'Meet Your Health Navigator, 2 minutes 10 seconds',
     close: 'Close the video',
   },
   es: {
     heroAlt:
-      'Ilustración de la película de MyHealth Haven: la pantalla de una laptop muestra el retrato de una Health Navigator junto al recorrido del paciente, un camino de paradas desde la atención hasta el hogar.',
+      'Ilustración de la película de MyHealth Haven: una Health Navigator en el centro de la atención de la paciente, rodeada por la paciente, sus viajes, su casa, sus mensajes y su salud.',
     play: 'Reproducir el video Conozca a su Health Navigator, 2 minutos 10 segundos',
     video: 'Conozca a su Health Navigator, 2 minutos 10 segundos',
     close: 'Cerrar el video',

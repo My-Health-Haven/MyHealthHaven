@@ -14,10 +14,10 @@ export const LIBRARY_LABELS = {
     backTo: 'Back to',
     frames: {
       questions:
-        'Illustration from the MyHealth Haven film: a patient thinks it over, surrounded by thought bubbles of a hospital, a route around the globe, a treatment chair and a talk with a doctor.',
-      together: 'Illustration from the MyHealth Haven film: the patient stands beside her Health Navigator, with a small smiling chip at their feet.',
+        'Illustration from the MyHealth Haven film: a woman wonders where to start, surrounded by question marks, a clinic, records and a calendar.',
+      together: 'Illustration from the MyHealth Haven film: a Health Navigator beside a winding path of numbered steps, with the first one already checked.',
       planning:
-        'Illustration from the MyHealth Haven film: a patient stands among the pieces of her plan, her doctor, records, calendar, home, hospital and map, joined by dashed paths.',
+        'Illustration from the MyHealth Haven film: a woman takes in everything a trip for care involves: records, appointments, facilities, travel, recovery, follow-up and the return home.',
     },
   },
   es: {
@@ -31,10 +31,10 @@ export const LIBRARY_LABELS = {
     backTo: 'Volver a',
     frames: {
       questions:
-        'Ilustración de la película de MyHealth Haven: una paciente lo piensa, rodeada de burbujas de pensamiento con un hospital, una ruta alrededor del mundo, un sillón de tratamiento y una conversación con una doctora.',
-      together: 'Ilustración de la película de MyHealth Haven: la paciente junto a su Health Navigator, con un pequeño chip sonriente a sus pies.',
+        'Ilustración de la película de MyHealth Haven: una mujer se pregunta por dónde empezar, rodeada de signos de interrogación, una clínica, expedientes y un calendario.',
+      together: 'Ilustración de la película de MyHealth Haven: una Health Navigator junto a un camino sinuoso de pasos numerados, con el primero ya marcado.',
       planning:
-        'Ilustración de la película de MyHealth Haven: una paciente rodeada de las piezas de su plan, su doctora, sus expedientes, el calendario, su casa, el hospital y el mapa, unidas por caminos punteados.',
+        'Ilustración de la película de MyHealth Haven: una mujer contempla todo lo que implica viajar para recibir atención: expedientes, citas, centros médicos, viaje, recuperación, seguimiento y regreso a casa.',
     },
   },
 };
