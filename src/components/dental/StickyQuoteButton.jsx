@@ -8,10 +8,10 @@ import { cls } from '@/components/paper/paperStyles';
  * Phones and tablets: a "Get my dental quote" button pinned to the bottom of
  * the screen, so the form is always one tap away. It shows only while no quote
  * form (and not the page's opening) is on screen, and leaves room on the right
- * for the WhatsApp bubble. A tap brings the first form into view and puts the
+ * for the WhatsApp bubble. A tap brings the nearest form into view and puts the
  * cursor in its first field. No popups: it never opens anything over the page.
  *
- * targets: ids of the quote cards on the page (the first is where a tap goes).
+ * targets: ids of the quote cards on the page.
  */
 /* bring a quote card into view and put the cursor in its first field */
 export const goToQuote = (event, target) => {
@@ -57,7 +57,15 @@ export default function StickyQuoteButton({ label, targets, watch = [] }) {
     return () => io.disconnect();
   }, [watched]);
 
-  const go = (event) => goToQuote(event, targets[0]);
+  /* the nearest form: from the FAQ, the one at the end, not the one at the top */
+  const go = (event) => {
+    const distance = (id) => {
+      const card = document.getElementById(id);
+      return card ? Math.abs(card.getBoundingClientRect().top) : Infinity;
+    };
+    const nearest = targets.reduce((best, id) => (distance(id) < distance(best) ? id : best));
+    goToQuote(event, nearest);
+  };
 
   return (
     <div className='hh-quote-bar' data-on={on ? '' : undefined} aria-hidden={!on}>

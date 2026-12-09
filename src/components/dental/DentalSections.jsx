@@ -18,16 +18,30 @@ import Sheet from '@/components/paper/Sheet';
 import SectionHead from '@/components/paper/SectionHead';
 import TileList from '@/components/paper/TileList';
 import { cls } from '@/components/paper/paperStyles';
-import { CDC_SOURCE, REVIEWER } from '@/data/dentalPages';
+import { CDC_SOURCE, DENTAL_STEPS, REVIEWER } from '@/data/dentalPages';
 import { withConfirm } from './Confirm';
 import { QuoteLink } from './StickyQuoteButton';
 
 const navyH2 = `${cls.h2} text-[#f4eee5]`;
 
 /* the words under the hero title: the main button and who reviewed the page */
+/* the dental pages are English only for now; a Spanish reader is told so,
+ * in Spanish, instead of meeting Spanish labels around English copy */
+export function EnglishOnlyNote() {
+  const { language } = useLanguage();
+  if (language !== 'es') return null;
+  return (
+    <p lang='es' className={`hh-es-note ${cls.body} mb-0 mt-6 max-w-[34rem]`}>
+      Esta página todavía está solo en inglés. Tu Health Navigator es bilingüe: pide tu cotización y
+      te atiende en español.
+    </p>
+  );
+}
+
 export function HeroActions({ cta }) {
   return (
     <>
+      <EnglishOnlyNote />
       <QuoteLink target='quote' className={`${cls.btnPrimary} mt-7`}>
         {cta}
       </QuoteLink>
@@ -272,7 +286,7 @@ export function WhoSection({ who, vettingPath }) {
           </table>
           <p className={`${cls.body} mt-6`}>{withConfirm(who.howToCheck)}</p>
           <Link href={vettingPath} className={`${cls.more} mt-3`}>
-            How we vet clinics
+            Our vetting standards
             <ArrowRight aria-hidden='true' className='size-4' />
           </Link>
         </div>
@@ -308,7 +322,7 @@ export function SafetySection({ safety }) {
         id='safety-title'
         title='Is it safe?'
         emphasis='The honest version'
-        lead='Dental work abroad carries real risks. The CDC says dental care is the most common reason U.S. residents travel abroad for treatment. Here is what can go wrong, and how the process lowers the odds.'
+        lead='Dental work abroad carries real risks. Here is what can go wrong, and how we lower the odds.'
       >
         <p className='hh-stamp mb-0'>
           Draft for approval {withConfirm('[TO CONFIRM: approved by]')}
@@ -363,7 +377,7 @@ export function StoriesSection({ stories }) {
       <SectionHead id='stories-title' title='Patient' emphasis='stories' lead={stories.lead} />
       <div className='mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2'>
         {stories.slots.map((label, i) => (
-          <div key={i} className={`hh-photo-slot ${cls.body} aspect-auto min-h-[180px]`}>
+          <div key={i} className={`hh-photo-slot hh-story ${cls.body}`}>
             {withConfirm(label)}
           </div>
         ))}
@@ -372,19 +386,16 @@ export function StoriesSection({ stories }) {
   );
 }
 
-/* 10. how MyHealth Haven works, in the home page's three steps */
+/* 10. how MyHealth Haven works, in three dental steps */
 export function HowSection() {
-  const { t } = useLanguage();
-  const steps = [1, 2, 3].map((n) => ({
-    title: t(`home.step${n}Title`),
-    body: t(`home.step${n}Body`),
-  }));
+  const steps = DENTAL_STEPS;
   return (
     <Sheet tone='kraft' id='how' labelledBy='how-title'>
       <SectionHead
         id='how-title'
-        title={t('home.howItWorksTitle')}
-        lead={t('home.howItWorksSubtitle')}
+        title='How MyHealth Haven'
+        emphasis='works'
+        lead='From your first question to your recovery at home.'
       />
       <div role='list' className='mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10'>
         {steps.map((step, i) => (
@@ -396,7 +407,7 @@ export function HowSection() {
             className='grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline gap-x-3'
           >
             <span className='hp-step-num font-[family-name:var(--font-hh-display)] text-[1.75rem] leading-none [font-variant-numeric:lining-nums]'>
-              <span className='sr-only'>{t('home.step')} </span>
+              <span className='sr-only'>Step </span>
               {i + 1}
             </span>
             <div>

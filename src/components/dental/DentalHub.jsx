@@ -11,7 +11,7 @@ import { DENTAL_HUB, DENTAL_PROCEDURE_PAGES } from '@/data/dentalPages';
 import { DENTAL_CSS } from './dentalStyles';
 import QuoteCard from './QuoteCard';
 import StickyQuoteButton, { QuoteLink } from './StickyQuoteButton';
-import { FinalSection, HowSection } from './DentalSections';
+import { EnglishOnlyNote, FinalSection, HowSection } from './DentalSections';
 
 const HERO_FRAME = {
   src: '/pages/procedures-consult.webp',
@@ -38,9 +38,12 @@ export default function DentalHub() {
         emphasis={DENTAL_HUB.h1.emphasis}
         lead={DENTAL_HUB.intro}
         after={
-          <QuoteLink target='quote' className={`${cls.btnPrimary} mt-7`}>
-            {DENTAL_HUB.cta}
-          </QuoteLink>
+          <>
+            <EnglishOnlyNote />
+            <QuoteLink target='quote' className={`${cls.btnPrimary} mt-7`}>
+              {DENTAL_HUB.cta}
+            </QuoteLink>
+          </>
         }
         frame={HERO_FRAME}
         frameSizes='(min-width: 1024px) 560px, (min-width: 768px) 704px, 100vw'
@@ -58,7 +61,7 @@ export default function DentalHub() {
           id='treatments-title'
           title='Choose your'
           emphasis='treatment'
-          lead='Each page covers what your quote includes, the trips, the materials, aftercare at home and who treats you.'
+          lead='A dentist confirms what fits you after the exam. Each page covers what your quote includes, the trips, the materials, aftercare at home and who treats you.'
         />
         <div role='list' className='mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4'>
           {DENTAL_PROCEDURE_PAGES.map((page, i) => (
@@ -74,7 +77,10 @@ export default function DentalHub() {
                 className='hp-note group flex h-full flex-col rounded-[14px] px-6 pb-6 pt-7 no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#1b4560]'
               >
                 <span className={cls.h3}>{page.shortName}</span>
-                <span className={`${cls.body} mt-2 flex-1`}>{page.card}</span>
+                <span className={`${cls.body} mt-2`}>{page.card}</span>
+                <span className={`${cls.body} mt-2 flex-1 font-medium text-[#1b4560]`}>
+                  {page.forWhom}
+                </span>
                 <span className='mt-5 inline-flex items-center gap-1.5 font-semibold text-[#00695c] underline decoration-[rgba(0,105,92,0.5)] underline-offset-4 group-hover:decoration-[#00695c]'>
                   {page.shortName} in Cancún
                   <ArrowRight aria-hidden='true' className='size-4' />

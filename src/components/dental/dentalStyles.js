@@ -7,6 +7,8 @@ export const DENTAL_CSS = `
 /* a fact the team still has to confirm: a highlighter tag nobody can miss */
 .hh-confirm { background: #fff1b8; color: #4d3a00; border: 1px dashed #a37f12; border-radius: 4px; padding: 0 .3em; font-weight: 600; font-size: .92em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hh-photo-slot { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px dashed rgba(27,69,96,.35); border-radius: 10px; background: rgba(255,250,241,.6); padding: 16px; text-align: center; }
+.hh-photo-slot.hh-story { aspect-ratio: auto; min-height: 180px; }
+.hh-es-note { border-left: 3px solid #00796b; background: rgba(0,121,107,.08); border-radius: 0 8px 8px 0; padding: 10px 14px; }
 
 /* the quote card: a heading over the shared estimate form */
 .hh-quote { scroll-margin-top: 104px; }

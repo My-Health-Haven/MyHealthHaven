@@ -85,7 +85,7 @@ const safetyFor = (kind) => ({
     {
       title: 'We check the clinic first',
       body: 'Licences, experience and the facility, before we recommend anyone.',
-      link: { href: VETTING_PATH, label: 'How we vet clinics' },
+      link: { href: VETTING_PATH, label: 'Our vetting standards' },
     },
     {
       title: 'Your quote comes in writing',
@@ -193,7 +193,7 @@ const sharedFaqs = ({ name, plural, kind }) => [
     question: 'How do I check that the dentist is qualified?',
     answer:
       'Ask for the dentist’s cédula profesional, the federal licence number every dentist in Mexico has, and look it up in the SEP’s national register. A specialist also has a cédula for the specialty.',
-    link: { href: VETTING_PATH, label: 'How we vet clinics' },
+    link: { href: VETTING_PATH, label: 'Our vetting standards' },
   },
 ];
 
@@ -224,6 +224,7 @@ export const DENTAL_PROCEDURE_PAGES = [
     cta: 'Get my implant quote',
     quoteTitle: 'Your implant quote',
     card: 'A post in the jawbone that holds a replacement tooth.',
+    forWhom: 'Often for one or more missing teeth.',
     faqNames: { name: 'implants', plural: 'dental implants', kind: 'implant' },
     included: [
       item(SHARED_ITEMS.consultation),
@@ -292,6 +293,7 @@ export const DENTAL_PROCEDURE_PAGES = [
     cta: 'Get my All-on-4 quote',
     quoteTitle: 'Your All-on-4 quote',
     card: 'A fixed full arch of teeth held on four implants.',
+    forWhom: 'Often for a full arch of missing or failing teeth.',
     faqNames: { name: 'All-on-4', plural: 'All-on-4', kind: 'implant' },
     included: [
       item(SHARED_ITEMS.consultation),
@@ -370,6 +372,7 @@ export const DENTAL_PROCEDURE_PAGES = [
     cta: 'Get my crown quote',
     quoteTitle: 'Your crown quote',
     card: 'A cap that covers and protects a damaged tooth.',
+    forWhom: 'Often for a cracked, worn or heavily filled tooth.',
     faqNames: { name: 'crowns', plural: 'dental crowns', kind: 'restoration' },
     included: [
       item(SHARED_ITEMS.consultation),
@@ -395,7 +398,7 @@ export const DENTAL_PROCEDURE_PAGES = [
           place: 'Cancún',
           label: 'Visit 1',
           title: 'Exam and preparation',
-          body: 'The dentist examines the tooth, prepares it and takes a scan or impression. You leave with a temporary crown.',
+          body: 'The dentist examines the tooth, prepares it and takes a scan or impression. [TO CONFIRM: whether you leave with a temporary crown]',
           time: '[TO CONFIRM: days]',
         },
         {
@@ -439,6 +442,7 @@ export const DENTAL_PROCEDURE_PAGES = [
     cta: 'Get my veneer quote',
     quoteTitle: 'Your veneer quote',
     card: 'Thin shells bonded to the front of your teeth.',
+    forWhom: 'Often for chipped, stained or uneven front teeth.',
     faqNames: { name: 'veneers', plural: 'veneers', kind: 'restoration' },
     included: [
       item(SHARED_ITEMS.consultation),
@@ -499,6 +503,23 @@ export const DENTAL_PROCEDURE_PAGES = [
 ];
 
 export const getDentalPage = (slug) => DENTAL_PROCEDURE_PAGES.find((page) => page.slug === slug);
+
+/* how MyHealth Haven works, for dental care: the home page's three steps,
+ * reworded for a dental clinic (no hospitals, surgery or "all-inclusive") */
+export const DENTAL_STEPS = [
+  {
+    title: 'Talk with a Health Navigator',
+    body: 'Share your goals, your dental history and your questions in a confidential conversation.',
+  },
+  {
+    title: 'Get your quote in writing',
+    body: 'We match you with a vetted dental clinic and send your quote in writing, so you can check every line before you book.',
+  },
+  {
+    title: 'Travel, treatment and home',
+    body: 'We coordinate the trip with the clinic and stay in touch while you heal at home.',
+  },
+];
 
 export const DENTAL_HUB = {
   path: DENTAL_HUB_PATH,
