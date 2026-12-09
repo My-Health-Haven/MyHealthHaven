@@ -184,8 +184,11 @@ When everyone understands the same plan, the conversation becomes less about geo
   },
   // PLACEHOLDER ARTICLE: generic, non-clinical sample content. Replace the
   // prose, FAQs, author, and dates with reviewed copy before relying on it.
+  // `noindex` keeps it out of search and the sitemap until then: delete that
+  // line when the reviewed copy is in.
   {
     slug: 'how-to-prepare-for-your-first-medical-travel-conversation',
+    noindex: true,
     category: 'Getting Started',
     categorySlug: 'getting-started',
     type: 'Guide',
@@ -856,6 +859,7 @@ export const normalizeArticle = (raw) => {
     heroImageAlt: raw.heroImageAlt ?? raw.imageAlt ?? undefined,
     seoTitle: raw.seoTitle ?? raw.title,
     seoDescription: raw.seoDescription ?? excerpt ?? summary,
+    noindex: raw.noindex === true,
     faqs: raw.faqs ?? [],
     relatedArticles: raw.relatedArticles ?? [],
   };

@@ -4,7 +4,6 @@ import Providers from './providers';
 import JsonLd from '@/components/JsonLd';
 import {
   DEFAULT_META_DESCRIPTION,
-  createMedicalBusinessSchema,
   createOrganizationSchema,
   createWebsiteSchema,
 } from '@/lib/siteSeo';
@@ -65,11 +64,9 @@ export const viewport = {
   themeColor: '#00897B',
 };
 
-const siteSchemas = [
-  createOrganizationSchema(),
-  createMedicalBusinessSchema(),
-  createWebsiteSchema(),
-];
+// One Organization (with an @id that every page's own schema points at) and the
+// WebSite, on every page.
+const siteSchemas = [createOrganizationSchema(), createWebsiteSchema()];
 
 export default function RootLayout({ children }) {
   return (

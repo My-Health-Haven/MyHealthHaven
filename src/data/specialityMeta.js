@@ -35,12 +35,14 @@ const StomachIcon = (props) => (
  *
  * Each entry maps a `section_group` value from `procedures.js` to its
  * presentation metadata: icon component, color theme, and bilingual description.
+ * `anchor` is the group's id on /procedures, so /procedures#dental lands on it.
  *
  * Order here = display order on the page.
  */
 export const SPECIALITY_META = [
   {
     key: 'Bariatric',
+    anchor: 'bariatric',
     name: { en: 'Bariatric', es: 'Bariátrica' },
     Icon: StomachIcon,
     color: '#F59E0B',
@@ -52,6 +54,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Cardiology',
+    anchor: 'cardiology',
     name: { en: 'Cardiology', es: 'Cardiología' },
     Icon: HeartPulse,
     color: '#0EA5A5',
@@ -63,6 +66,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Cosmetic',
+    anchor: 'cosmetic',
     name: { en: 'Cosmetic', es: 'Estética' },
     Icon: Sparkles,
     color: '#EC4899',
@@ -74,6 +78,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Dental & Orthodontics',
+    anchor: 'dental',
     name: { en: 'Dental & Orthodontics', es: 'Odontología y Ortodoncia' },
     Icon: ToothIcon,
     color: '#3B82F6',
@@ -85,6 +90,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Fertility & Women’s Health',
+    anchor: 'fertility',
     name: { en: 'Fertility & Women’s Health', es: 'Fertilidad y Salud de la Mujer' },
     Icon: Venus,
     color: '#A855F7',
@@ -96,6 +102,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Orthopedic',
+    anchor: 'orthopedic',
     name: { en: 'Orthopedic', es: 'Ortopedia' },
     Icon: Bone,
     color: '#7C3AED',
@@ -107,6 +114,7 @@ export const SPECIALITY_META = [
   },
   {
     key: 'Preventative Care/Wellness',
+    anchor: 'preventive',
     name: { en: 'Preventative Care/Wellness', es: 'Cuidado Preventivo / Bienestar' },
     Icon: ShieldCheck,
     color: '#10B981',

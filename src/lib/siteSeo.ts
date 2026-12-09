@@ -16,7 +16,27 @@ export const SITE_ADDRESS = {
   addressCountry: 'US',
 } as const;
 export const DEFAULT_META_DESCRIPTION =
-  'MyHealth Haven helps U.S. patients find trusted medical care in Mexico, with bilingual support, clear planning and continuity before and after treatment.';
+  'Medical and dental care in Cancún, Mexico, for U.S. patients, with a bilingual Health Navigator from your first call to your recovery at home.';
+
+/**
+ * The one Organization node of the site. Every other schema (WebSite, WebPage,
+ * Service, Article...) points at it by this @id instead of repeating a second,
+ * slightly different Organization.
+ */
+export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
+export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+
+/**
+ * The brand's own profiles, for Organization.sameAs. Each URL was opened and
+ * checked to be the brand's live profile on 2026-12-08. The YouTube channel
+ * (@my.health.haven1) answered 404 and is left out on purpose.
+ */
+export const SOCIAL_PROFILES = [
+  'https://www.tiktok.com/@my.health.haven',
+  'https://www.instagram.com/my.healthhaven/',
+  'https://x.com/myhealthhaven1',
+  'https://www.linkedin.com/company/my-health-haven/',
+] as const;
 /**
  * Fallback `<lastmod>` for routes that carry no date of their own.
  *
@@ -25,7 +45,7 @@ export const DEFAULT_META_DESCRIPTION =
  * back recrawling of the pages the release actually touched. Library articles
  * override it with their own `date`/`updatedDate`.
  */
-export const SEO_LASTMOD = '2026-10-19';
+export const SEO_LASTMOD = '2026-12-08';
 
 // ---------------------------------------------------------------------------
 // Interfaces
@@ -150,12 +170,20 @@ export const PUBLIC_ROUTE_DEFINITIONS: RouteDefinition[] = (
       prerender: true,
     },
     ...LIBRARY_ARTICLES.map(
-      (article: { slug: string; categorySlug?: string; date?: string; updatedDate?: string }) => ({
+      (article: {
+        slug: string;
+        categorySlug?: string;
+        date?: string;
+        updatedDate?: string;
+        noindex?: boolean;
+      }) => ({
         path: getLibraryArticlePath(article),
         changefreq: 'monthly' as const,
         priority: '0.7',
         prerender: true,
         lastmod: article.updatedDate || article.date,
+        // placeholder articles carry `noindex: true` and stay out of the sitemap
+        indexable: article.noindex !== true,
       })
     ),
     {
@@ -252,45 +280,35 @@ const POSTAL_ADDRESS_SCHEMA = {
   addressCountry: SITE_ADDRESS.addressCountry,
 } as const;
 
-export const createMedicalBusinessSchema = (): Record<string, unknown> => ({
+/** A pointer to the site's Organization node, for use inside other schemas. */
+export const organizationRef = (): Record<string, string> => ({ '@id': ORGANIZATION_ID });
+
+/*
+ * There used to be a MedicalBusiness next to this Organization. It is gone on
+ * purpose: it presented the Wyoming registered office (a registered-agent
+ * address, not a place patients visit) as a place of business. The address
+ * stays here as the company's registered address only.
+ */
+export const createOrganizationSchema = (): Record<string, unknown> => ({
   '@context': 'https://schema.org',
-  '@type': 'MedicalBusiness',
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
   name: SITE_NAME,
   legalName: SITE_LEGAL_NAME,
   url: SITE_ORIGIN,
-  logo: toAbsoluteUrl('/logo.png'),
+  logo: {
+    '@type': 'ImageObject',
+    url: toAbsoluteUrl('/logo.png'),
+  },
+  description: DEFAULT_META_DESCRIPTION,
   email: SITE_EMAIL,
   telephone: SITE_PHONE_E164,
-  description: DEFAULT_META_DESCRIPTION,
   address: POSTAL_ADDRESS_SCHEMA,
   areaServed: [
     { '@type': 'Country', name: 'United States' },
     { '@type': 'Country', name: 'Mexico' },
   ],
-  availableLanguage: ['English', 'Spanish'],
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      contactType: 'customer support',
-      telephone: SITE_PHONE_E164,
-      email: SITE_EMAIL,
-      availableLanguage: ['English', 'Spanish'],
-      areaServed: ['US', 'MX'],
-    },
-  ],
-});
-
-export const createOrganizationSchema = (): Record<string, unknown> => ({
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE_NAME,
-  legalName: SITE_LEGAL_NAME,
-  url: SITE_ORIGIN,
-  logo: toAbsoluteUrl('/logo.png'),
-  email: SITE_EMAIL,
-  telephone: SITE_PHONE_E164,
-  address: POSTAL_ADDRESS_SCHEMA,
-  areaServed: ['United States', 'Mexico'],
+  sameAs: [...SOCIAL_PROFILES],
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -306,14 +324,11 @@ export const createOrganizationSchema = (): Record<string, unknown> => ({
 export const createWebsiteSchema = (): Record<string, unknown> => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: SITE_NAME,
   url: SITE_ORIGIN,
   inLanguage: 'en-US',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-  },
+  publisher: organizationRef(),
 });
 
 export const createWebPageSchema = ({
@@ -329,16 +344,8 @@ export const createWebPageSchema = ({
   description,
   url: getCanonicalUrl(path),
   image: toAbsoluteUrl(image),
-  isPartOf: {
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-  },
-  about: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-  },
+  isPartOf: { '@id': WEBSITE_ID },
+  publisher: organizationRef(),
   inLanguage: 'en-US',
 });
 
@@ -369,11 +376,7 @@ export const createServiceSchema = ({
   description,
   url: getCanonicalUrl(path),
   image: toAbsoluteUrl(image),
-  provider: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-  },
+  provider: organizationRef(),
   areaServed: ['United States', 'Mexico'],
   availableLanguage: ['English', 'Spanish'],
   ...(serviceType ? { serviceType } : {}),
@@ -392,13 +395,7 @@ export const createContactPageSchema = ({
     type: 'ContactPage',
     image,
   }),
-  mainEntity: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-    email: SITE_EMAIL,
-    telephone: SITE_PHONE_E164,
-  },
+  mainEntity: organizationRef(),
 });
 
 export const createFAQSchema = (faqItems: FAQItem[] = []): Record<string, unknown> | null => {
@@ -445,19 +442,7 @@ export const createArticleSchema = ({
     '@type': 'WebPage',
     '@id': getCanonicalUrl(path),
   },
-  author: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_ORIGIN,
-    logo: {
-      '@type': 'ImageObject',
-      url: toAbsoluteUrl('/logo.png'),
-    },
-  },
+  author: organizationRef(),
+  publisher: organizationRef(),
   inLanguage: 'en-US',
 });
