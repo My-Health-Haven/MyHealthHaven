@@ -135,7 +135,7 @@ export const PROCEDURES = [
   {
     procedure_id: 'cos-cheek-implants',
     section_group: 'Cosmetic',
-    procedure_name: 'Cheek implants (Otoplasty)',
+    procedure_name: 'Cheek implants',
     description:
       'Surgery that places implants in the cheeks to add volume or improve facial contour. Less common cosmetic procedure; usually moderate surgery; every case is unique.',
     visible: true,

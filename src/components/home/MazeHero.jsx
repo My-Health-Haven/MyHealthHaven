@@ -7,8 +7,9 @@ import { useLanguage } from '@/context/LanguageContext';
 import { display } from '@/components/paper/fonts';
 
 /*
- * Maze hero (prototype, branch redesign/without-the-maze-hero). The headline is
- * the brand's tagline, "Made in America, Made Better in Mexico."
+ * Maze hero. The h1 names the service and the place (search engines and people
+ * both read it first); the brand's tagline, "Made in America, Made Better in
+ * Mexico.", sits right under it in the logo's purple.
  *
  * The page borrows the world of the brand's own film (public/my-health-haven.mp4,
  * 1:54): the patient ("You") lost in a maze of unreadable signs, and her Health
@@ -32,10 +33,12 @@ import { display } from '@/components/paper/fonts';
  */
 
 const COPY = {
-  /* the brand's own tagline (translations home.madeInAmerica), set as two parallel lines */
+  /* the h1 in two lines, the second underlined; then the brand's own tagline
+     (translations home.madeInAmerica) */
   en: {
-    before: 'Made in America,',
-    emphasis: 'Made Better in Mexico.',
+    before: 'Medical & dental care',
+    emphasis: 'in Cancún, Mexico.',
+    tagline: 'Made in America, Made Better in Mexico.',
     sub: 'Accredited hospitals, all-in estimates, and a bilingual Health Navigator™ with you from your first call to your recovery at home.',
     primary: 'Schedule a free consultation',
     watch: 'Watch the story',
@@ -45,11 +48,14 @@ const COPY = {
     estimate: 'Get a free cost estimate',
     still:
       'Illustration from the MyHealth Haven film: one clear route leads a patient through a maze of unreadable signs to her Health Navigator, waiting at the exit.',
+    stillBefore:
+      'Illustration from the MyHealth Haven film: a patient stands alone in a maze of unreadable signs while her Health Navigator waves from beside the exit.',
     video: 'The MyHealth Haven story, 1 minute 54 seconds',
   },
   es: {
-    before: 'Hecho en América,',
-    emphasis: 'Mejorado en México.',
+    before: 'Atención médica y dental',
+    emphasis: 'en Cancún, México.',
+    tagline: 'Hecho en América, Mejorado en México.',
     /* "usted", like the rest of the site's Spanish */
     sub: 'Hospitales acreditados, presupuestos con todo incluido y un Health Navigator™ bilingüe con usted desde su primera llamada hasta su recuperación en casa.',
     primary: 'Agende una consulta gratis',
@@ -60,6 +66,8 @@ const COPY = {
     estimate: 'Pida su presupuesto gratis',
     still:
       'Ilustración de la película de MyHealth Haven: un solo camino claro lleva a una paciente por un laberinto de letreros ilegibles hasta su Health Navigator, que la espera en la salida.',
+    stillBefore:
+      'Ilustración de la película de MyHealth Haven: una paciente sola en un laberinto de letreros ilegibles mientras su Health Navigator la saluda junto a la salida.',
     video: 'La historia de MyHealth Haven, 1 minuto 54 segundos',
   },
 };
@@ -184,7 +192,10 @@ export default function MazeHero() {
               </svg>
             </span>
           </h1>
-          <p className='hh-rise hh-rise-2 mb-0 mt-5 max-w-[34rem] [text-wrap:pretty] text-[1.0625rem] leading-[1.55] text-[#445e6e] sm:text-[1.1875rem]'>
+          <p className='hh-rise hh-rise-2 mb-0 mt-4 font-[family-name:var(--font-hh-display)] text-[1.125rem] leading-[1.3] text-[#8e24aa] [text-wrap:balance] sm:mt-6 sm:text-[1.5rem]'>
+            {t.tagline}
+          </p>
+          <p className='hh-rise hh-rise-2 mb-0 mt-3 max-w-[34rem] [text-wrap:pretty] text-[1.0625rem] leading-[1.55] text-[#445e6e] sm:text-[1.1875rem]'>
             {t.sub}
           </p>
 
@@ -248,7 +259,7 @@ export default function MazeHero() {
                 <img
                   className='hh-still'
                   src='/hero/maze-before.webp'
-                  alt=''
+                  alt={t.stillBefore}
                   width={1600}
                   height={900}
                   fetchPriority='high'

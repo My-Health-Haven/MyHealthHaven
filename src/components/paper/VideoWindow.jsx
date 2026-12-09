@@ -16,6 +16,7 @@ import { frameSrcSet } from './parts';
 export default function VideoWindow({
   src,
   poster,
+  posterAlt = '',
   duration,
   labels,
   sizes = '(min-width: 1024px) 1000px, 100vw',
@@ -78,7 +79,7 @@ export default function VideoWindow({
               src={poster}
               srcSet={frameSrcSet(poster)}
               sizes={sizes}
-              alt=''
+              alt={posterAlt}
               width={1600}
               height={900}
               loading='lazy'

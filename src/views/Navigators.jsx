@@ -21,6 +21,8 @@ const UI = {
     play: 'Play the video Meet Your Health Navigator, 2 minutes 10 seconds',
     video: 'Meet Your Health Navigator, 2 minutes 10 seconds',
     close: 'Close the video',
+    posterAlt:
+      'Illustration from the MyHealth Haven film: a Health Navigator at her laptop links your Cancún specialist with your doctor at home.',
   },
   es: {
     heroAlt:
@@ -28,6 +30,8 @@ const UI = {
     play: 'Reproducir el video Conozca a su Health Navigator, 2 minutos 10 segundos',
     video: 'Conozca a su Health Navigator, 2 minutos 10 segundos',
     close: 'Cerrar el video',
+    posterAlt:
+      'Ilustración de la película de MyHealth Haven: una Health Navigator frente a su laptop conecta a su especialista en Cancún con su médico en casa.',
   },
 };
 
@@ -153,6 +157,7 @@ const Navigators = () => {
             <VideoWindow
               src='/Meet Your Health Navigator.mp4'
               poster='/pages/navigators-table.webp'
+              posterAlt={ui.posterAlt}
               duration='2:10'
               labels={{ play: ui.play, video: ui.video, close: ui.close }}
               sizes='(min-width: 1024px) 760px, 100vw'

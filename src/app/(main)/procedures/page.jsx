@@ -4,16 +4,19 @@ import JsonLd from '@/components/JsonLd';
 
 const canonical = getCanonicalUrl('/procedures');
 
+const TITLE = 'Dental, Cosmetic & Bariatric Procedures in Cancún';
+const DESCRIPTION =
+  'Procedures available in Cancún, Mexico, through MyHealth Haven: dental, cosmetic, bariatric, orthopedic, fertility and preventive care, with a bilingual Health Navigator.';
+
 export const metadata = {
-  title: 'Medical Procedures',
-  description:
-    'Browse medical procedures available through MyHealth Haven. Compare options for surgery, dental, cosmetic, and diagnostic care in Mexico.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical,
   },
   openGraph: {
-    title: 'Medical Procedures | MyHealth Haven',
-    description: 'Browse medical procedures available through MyHealth Haven in Mexico.',
+    title: `${TITLE} | MyHealth Haven`,
+    description: DESCRIPTION,
     url: canonical,
   },
 };
@@ -21,9 +24,8 @@ export const metadata = {
 const proceduresSchemas = [
   createCollectionPageSchema({
     path: '/procedures',
-    name: 'Medical Procedures | MyHealth Haven',
-    description:
-      'Browse medical procedures available through MyHealth Haven. Compare options for surgery, dental, cosmetic, and diagnostic care in Mexico.',
+    name: `${TITLE} | MyHealth Haven`,
+    description: DESCRIPTION,
   }),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },

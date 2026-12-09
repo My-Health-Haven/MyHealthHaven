@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { SITEMAP_ROUTE_DEFINITIONS, getCanonicalUrl, normalizePath } from './siteSeo';
+import {
+  ORGANIZATION_ID,
+  SITEMAP_ROUTE_DEFINITIONS,
+  createOrganizationSchema,
+  createWebPageSchema,
+  createWebsiteSchema,
+  getCanonicalUrl,
+  normalizePath,
+} from './siteSeo';
 
 describe('siteSeo', () => {
   it('normalizes public paths consistently', () => {
@@ -33,5 +41,24 @@ describe('siteSeo', () => {
   it('includes nested library articles in the sitemap', () => {
     const sitemapPaths = SITEMAP_ROUTE_DEFINITIONS.map((route) => route.path);
     expect(sitemapPaths).toContain('/library/getting-started/is-medical-travel-right-for-me');
+  });
+
+  it('leaves noindex placeholder articles out of the sitemap', () => {
+    const sitemapPaths = SITEMAP_ROUTE_DEFINITIONS.map((route) => route.path);
+    expect(sitemapPaths).not.toContain(
+      '/library/getting-started/how-to-prepare-for-your-first-medical-travel-conversation'
+    );
+  });
+
+  it('emits one Organization with an @id that the other schemas point at', () => {
+    const org = createOrganizationSchema();
+    expect(org['@type']).toBe('Organization');
+    expect(org['@id']).toBe(ORGANIZATION_ID);
+    expect(org.sameAs).toHaveLength(4);
+    expect(JSON.stringify(org)).not.toMatch(/MedicalBusiness|priceRange|offers/);
+
+    expect(createWebsiteSchema().publisher).toEqual({ '@id': ORGANIZATION_ID });
+    const page = createWebPageSchema({ path: '/about', name: 'About', description: 'About us' });
+    expect(page.publisher).toEqual({ '@id': ORGANIZATION_ID });
   });
 });

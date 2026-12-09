@@ -4,6 +4,7 @@ import PaperPage from '@/components/paper/PaperPage';
 import GuidedSection from './GuidedSection';
 import StepsSection from './StepsSection';
 import NotesSection from './NotesSection';
+import DentalSection from './DentalSection';
 import MexicoSection from './MexicoSection';
 import NavigatorSection from './NavigatorSection';
 import FaqLedger from './FaqLedger';
@@ -22,6 +23,7 @@ export default function PaperBody() {
       <GuidedSection />
       <StepsSection />
       <NotesSection />
+      <DentalSection />
       <MexicoSection />
       <NavigatorSection />
       <FaqLedger />

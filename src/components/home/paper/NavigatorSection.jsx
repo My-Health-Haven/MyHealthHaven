@@ -13,11 +13,15 @@ const COPY = {
     play: 'Play the video Meet Your Health Navigator, 2 minutes 10 seconds',
     video: 'Meet Your Health Navigator, 2 minutes 10 seconds',
     close: 'Close the video',
+    poster:
+      'Illustration from the MyHealth Haven film: a Health Navigator with a headset at her laptop, linked to your physicians, appointments, medical information and travel logistics.',
   },
   es: {
     play: 'Reproducir el video Conozca a su Health Navigator, 2 minutos 10 segundos',
     video: 'Conozca a su Health Navigator, 2 minutos 10 segundos',
     close: 'Cerrar el video',
+    poster:
+      'Ilustración de la película de MyHealth Haven: una Health Navigator con audífonos frente a su laptop, conectada con sus médicos, citas, información médica y logística de viaje.',
   },
 };
 
@@ -102,7 +106,7 @@ export default function NavigatorSection() {
                     src='/home/navigator.webp'
                     srcSet={frameSrcSet('/home/navigator.webp')}
                     sizes='(min-width: 1024px) 1000px, 100vw'
-                    alt=''
+                    alt={c.poster}
                     width={1600}
                     height={900}
                     loading='lazy'
