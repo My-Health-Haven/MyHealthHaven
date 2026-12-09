@@ -158,7 +158,9 @@ We also look for operational clarity. Patients need understandable pricing, real
 
 Communication quality matters just as much as clinical quality. When records move across borders, patients need teams that can coordinate imaging, lab work, consultations, and recovery instructions without creating avoidable confusion.
 
-The goal is not to present a long list of providers. It is to narrow the field to options that feel legible, accountable, and appropriate for the patient in front of us.`,
+The goal is not to present a long list of providers. It is to narrow the field to options that feel legible, accountable, and appropriate for the patient in front of us.
+
+Planning dental work? The [dental implants page](/dental-implants-cancun) shows how to check a dentist's cédula profesional, what your quote should include and what happens after you fly home. See all [dental care in Cancún](/dental).`,
   },
   {
     slug: 'talking-to-your-us-doctor',
@@ -184,8 +186,11 @@ When everyone understands the same plan, the conversation becomes less about geo
   },
   // PLACEHOLDER ARTICLE: generic, non-clinical sample content. Replace the
   // prose, FAQs, author, and dates with reviewed copy before relying on it.
+  // `noindex` keeps it out of search and the sitemap until then: delete that
+  // line when the reviewed copy is in.
   {
     slug: 'how-to-prepare-for-your-first-medical-travel-conversation',
+    noindex: true,
     category: 'Getting Started',
     categorySlug: 'getting-started',
     type: 'Guide',
@@ -476,7 +481,9 @@ The better question is whether the patient has the right information, the right 
 
 That is the conversation worth having.
 
-To learn more about structured, trust-first support for care in Mexico, [talk to a Health Navigator](/schedule).`,
+To learn more about structured, trust-first support for care in Mexico, [talk to a Health Navigator](/schedule).
+
+Comparing dental work? [Dental implants in Cancún](/dental-implants-cancun) shows what a quote should include, how the two trips work and what happens after you fly home. See all [dental care in Cancún](/dental).`,
     faqs: [
       {
         question: 'Why does the same procedure cost less in Mexico?',
@@ -760,7 +767,9 @@ These questions can be difficult to organize across a border, within an unfamili
 
 You do not need to make a decision today to benefit from understanding the distinction. The next time you review a healthcare price, ask what is included, which services are excluded, how payment is structured, and which questions about quality and suitability still require separate answers.
 
-Those questions are worth carrying with you. If you are comparing an actual care option and want help organizing them, [speak with a Health Navigator](/schedule).`,
+Those questions are worth carrying with you. If you are comparing an actual care option and want help organizing them, [speak with a Health Navigator](/schedule).
+
+The same questions apply to dental work. [Dental implants in Cancún](/dental-implants-cancun) walks through what a quote should include and what happens after you fly home, and [dental care in Cancún](/dental) covers All-on-4, crowns and veneers.`,
     faqs: [
       {
         question: 'Does a lower price mean lower-quality care?',
@@ -856,6 +865,7 @@ export const normalizeArticle = (raw) => {
     heroImageAlt: raw.heroImageAlt ?? raw.imageAlt ?? undefined,
     seoTitle: raw.seoTitle ?? raw.title,
     seoDescription: raw.seoDescription ?? excerpt ?? summary,
+    noindex: raw.noindex === true,
     faqs: raw.faqs ?? [],
     relatedArticles: raw.relatedArticles ?? [],
   };

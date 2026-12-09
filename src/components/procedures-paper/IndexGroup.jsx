@@ -24,7 +24,7 @@ const IndexGroup = ({
   index = 0,
 }) => {
   const [showAll, setShowAll] = useState(false);
-  const { key, displayName, Icon, description } = speciality;
+  const { key, anchor, displayName, Icon, description } = speciality;
   const title = displayName || key;
   const count = procedures.length;
 
@@ -41,6 +41,7 @@ const IndexGroup = ({
 
   return (
     <div
+      id={anchor}
       data-reveal='rise'
       style={{ '--i': index % 2 }}
       className={`pr-group ${wide ? 'pr-group-wide' : ''}`}

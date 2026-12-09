@@ -1,4 +1,5 @@
-import { getCanonicalUrl } from '@/lib/siteSeo';
+import { createBreadcrumbSchema, createWebPageSchema, getCanonicalUrl } from '@/lib/siteSeo';
+import JsonLd from '@/components/JsonLd';
 import PrivacyPolicy from '@/views/PrivacyPolicy';
 
 const canonical = getCanonicalUrl('/privacy');
@@ -17,6 +18,25 @@ export const metadata = {
   },
 };
 
+// The page's own node; its publisher is the site's one Organization (by @id).
+const pageSchemas = [
+  createWebPageSchema({
+    path: '/privacy',
+    name: 'Privacy Policy | MyHealth Haven',
+    description:
+      'MyHealth Haven privacy policy. Learn how we collect, use, and protect your personal information.',
+  }),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ]),
+];
+
 export default function PrivacyPage() {
-  return <PrivacyPolicy />;
+  return (
+    <>
+      <JsonLd data={pageSchemas} />
+      <PrivacyPolicy />
+    </>
+  );
 }

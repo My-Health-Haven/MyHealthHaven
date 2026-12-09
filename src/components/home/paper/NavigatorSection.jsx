@@ -13,11 +13,15 @@ const COPY = {
     play: 'Play the video Meet Your Health Navigator, 2 minutes 10 seconds',
     video: 'Meet Your Health Navigator, 2 minutes 10 seconds',
     close: 'Close the video',
+    poster:
+      'Illustration from the MyHealth Haven film: a Health Navigator with a headset at her laptop, linked to your physicians, appointments, medical information and travel logistics.',
   },
   es: {
     play: 'Reproducir el video Conozca a su Health Navigator, 2 minutos 10 segundos',
     video: 'Conozca a su Health Navigator, 2 minutos 10 segundos',
     close: 'Cerrar el video',
+    poster:
+      'Ilustración de la película de MyHealth Haven: una Health Navigator con audífonos frente a su laptop, conectada con sus médicos, citas, información médica y logística de viaje.',
   },
 };
 
@@ -48,7 +52,10 @@ export default function NavigatorSection() {
     const top = rect.bottom - win.offsetHeight;
     if (top < headerBottom + 8 || rect.bottom > window.innerHeight) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: window.scrollY + top - headerBottom - 12, behavior: reduce ? 'auto' : 'smooth' });
+      window.scrollTo({
+        top: window.scrollY + top - headerBottom - 12,
+        behavior: reduce ? 'auto' : 'smooth',
+      });
     }
     setPlaying(true);
     film.play().catch(() => {});
@@ -94,7 +101,17 @@ export default function NavigatorSection() {
                   aria-label={c.play}
                   className='absolute inset-0 block h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-6px] focus-visible:outline-[#1b4560]'
                 >
-                  <img className='hp-still' src='/home/navigator.webp' srcSet={frameSrcSet('/home/navigator.webp')} sizes='(min-width: 1024px) 1000px, 100vw' alt='' width={1600} height={900} loading='lazy' decoding='async' />
+                  <img
+                    className='hp-still'
+                    src='/home/navigator.webp'
+                    srcSet={frameSrcSet('/home/navigator.webp')}
+                    sizes='(min-width: 1024px) 1000px, 100vw'
+                    alt={c.poster}
+                    width={1600}
+                    height={900}
+                    loading='lazy'
+                    decoding='async'
+                  />
                   <span className='hp-play-badge absolute left-3 top-3 inline-flex items-center gap-2.5 rounded-full bg-[rgba(255,255,255,0.92)] py-1.5 pl-1.5 pr-3.5 text-[0.9375rem] font-semibold text-[#1b4560] shadow-[0_4px_14px_-6px_rgba(70,50,30,0.45)] sm:left-4 sm:top-4 sm:py-2 sm:pl-2 sm:pr-4'>
                     <span className='grid size-8 place-items-center rounded-full bg-[#00796b] text-white sm:size-9'>
                       <Play aria-hidden='true' className='size-4 translate-x-[1px] fill-current' />

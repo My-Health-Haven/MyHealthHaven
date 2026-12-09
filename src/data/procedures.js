@@ -135,7 +135,7 @@ export const PROCEDURES = [
   {
     procedure_id: 'cos-cheek-implants',
     section_group: 'Cosmetic',
-    procedure_name: 'Cheek implants (Otoplasty)',
+    procedure_name: 'Cheek implants',
     description:
       'Surgery that places implants in the cheeks to add volume or improve facial contour. Less common cosmetic procedure; usually moderate surgery; every case is unique.',
     visible: true,
@@ -204,6 +204,14 @@ export const PROCEDURES = [
     procedure_name: 'Aligners',
     description:
       'Clear, removable plastic trays that gradually move teeth into a straighter position over time, used as an alternative to braces. Non-surgical orthodontic treatment; length depends on tooth movement needed.',
+    visible: true,
+  },
+  {
+    procedure_id: 'den-all-on-4',
+    section_group: 'Dental & Orthodontics',
+    procedure_name: 'All-on-4',
+    description:
+      'A fixed full arch of replacement teeth held on four implants placed in the jawbone, for an arch where most or all teeth are missing or failing. Dental implant surgery; every case is unique.',
     visible: true,
   },
   {

@@ -1,4 +1,5 @@
-import { getCanonicalUrl } from '@/lib/siteSeo';
+import { createBreadcrumbSchema, createWebPageSchema, getCanonicalUrl } from '@/lib/siteSeo';
+import JsonLd from '@/components/JsonLd';
 import Schedule from '@/views/Schedule';
 
 const canonical = getCanonicalUrl('/schedule');
@@ -17,6 +18,26 @@ export const metadata = {
   },
 };
 
+// The page's own node; its publisher is the site's one Organization (by @id).
+const pageSchemas = [
+  createWebPageSchema({
+    path: '/schedule',
+    name: 'Schedule a Consultation | MyHealth Haven',
+    description:
+      'Schedule a free consultation with a MyHealth Haven health navigator to discuss your medical care options in Mexico.',
+    type: 'ContactPage',
+  }),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Schedule a Consultation', path: '/schedule' },
+  ]),
+];
+
 export default function SchedulePage() {
-  return <Schedule />;
+  return (
+    <>
+      <JsonLd data={pageSchemas} />
+      <Schedule />
+    </>
+  );
 }

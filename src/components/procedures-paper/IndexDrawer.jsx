@@ -19,7 +19,7 @@ const IndexDrawer = ({
   countWord,
   index = 0,
 }) => {
-  const { key, displayName, Icon, description } = speciality;
+  const { key, anchor, displayName, Icon, description } = speciality;
   const title = displayName || key;
   const uid = useId();
   const nameId = `${uid}-name`;
@@ -28,7 +28,7 @@ const IndexDrawer = ({
   const panelId = `${uid}-panel`;
 
   return (
-    <div data-reveal='rise' style={{ '--i': index }} className='pr-drawer'>
+    <div id={anchor} data-reveal='rise' style={{ '--i': index }} className='pr-drawer'>
       <h2 className='pr-drawer-h'>
         <button
           type='button'

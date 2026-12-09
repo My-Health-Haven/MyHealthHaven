@@ -94,6 +94,8 @@ export const buildArticleMetadata = (categorySlug, slug) => {
   return {
     title: article.seoTitle,
     description: article.seoDescription,
+    // placeholder copy: kept reachable for visitors, out of search results
+    ...(article.noindex ? { robots: { index: false, follow: true } } : {}),
     authors: article.author ? [{ name: article.author }] : undefined,
     alternates: {
       canonical,

@@ -10,15 +10,24 @@ const scriptSrc = [
   isDev && "'unsafe-eval'",
   'https://www.googletagmanager.com',
   'https://www.google-analytics.com',
+  // Tag Manager's Preview (debug) mode, used to test tags before publishing
+  'https://tagmanager.google.com',
 ]
   .filter(Boolean)
   .join(' ');
 
+// Google Analytics 4 through Google Tag Manager: gtm.js and the Google tag
+// (gtag/js) load from www.googletagmanager.com; GA4 sends its hits to
+// www.google-analytics.com or a regional host (region1.google-analytics.com),
+// and to *.analytics.google.com / analytics.google.com. No ad domains
+// (doubleclick, googleadservices, Meta, TikTok): those wait for the privacy
+// review, and GA4's Google signals stays off so it never needs them.
 const connectSrc = [
   "'self'",
   isDev && 'ws:',
   isDev && 'wss:',
-  'https://www.google-analytics.com',
+  'https://*.google-analytics.com',
+  'https://analytics.google.com',
   'https://*.analytics.google.com',
   'https://*.googletagmanager.com',
   'https://api.resend.com',
@@ -35,7 +44,7 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com",
   `script-src ${scriptSrc}`,
   `connect-src ${connectSrc}`,
   "frame-src 'self' https://www.google.com https://maps.google.com https://calendar.google.com",

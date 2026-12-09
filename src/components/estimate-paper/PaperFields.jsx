@@ -90,11 +90,11 @@ const menuPaperSx = {
   ...stillRows('& .MuiMenuItem-root'),
 };
 
-export const PaperNameField = ({ value, onChange, label }) => (
+export const PaperNameField = ({ idPrefix = 'estimate', value, onChange, label }) => (
   <div className='hp-est-wide hp-est-field'>
-    <PaperLabel htmlFor='estimate-name'>{label}</PaperLabel>
+    <PaperLabel htmlFor={`${idPrefix}-name`}>{label}</PaperLabel>
     <TextField
-      id='estimate-name'
+      id={`${idPrefix}-name`}
       fullWidth
       required
       placeholder={label}
@@ -108,14 +108,22 @@ export const PaperNameField = ({ value, onChange, label }) => (
   </div>
 );
 
-export const PaperPhoneField = ({ value, onChange, label, hint, error, attempt }) => {
+export const PaperPhoneField = ({
+  idPrefix = 'estimate',
+  value,
+  onChange,
+  label,
+  hint,
+  error,
+  attempt,
+}) => {
   const wrapRef = useErrorFocus(error, attempt);
   return (
     <div ref={wrapRef} className='hp-est-field'>
-      <PaperLabel htmlFor='estimate-phone'>{label}</PaperLabel>
-      <FieldError id='estimate-phone-error'>{error}</FieldError>
+      <PaperLabel htmlFor={`${idPrefix}-phone`}>{label}</PaperLabel>
+      <FieldError id={`${idPrefix}-phone-error`}>{error}</FieldError>
       <TextField
-        id='estimate-phone'
+        id={`${idPrefix}-phone`}
         fullWidth
         required
         placeholder={label}
@@ -134,7 +142,7 @@ export const PaperPhoneField = ({ value, onChange, label, hint, error, attempt }
             maxLength: PHONE_MAX_LENGTH,
             /* the browser adds the title to its own "match the format" message */
             title: hint,
-            'aria-describedby': error ? 'estimate-phone-error' : undefined,
+            'aria-describedby': error ? `${idPrefix}-phone-error` : undefined,
           },
         }}
       />
@@ -142,14 +150,21 @@ export const PaperPhoneField = ({ value, onChange, label, hint, error, attempt }
   );
 };
 
-export const PaperEmailField = ({ value, onChange, label, error, attempt }) => {
+export const PaperEmailField = ({
+  idPrefix = 'estimate',
+  value,
+  onChange,
+  label,
+  error,
+  attempt,
+}) => {
   const wrapRef = useErrorFocus(error, attempt);
   return (
     <div ref={wrapRef} className='hp-est-field'>
-      <PaperLabel htmlFor='estimate-email'>{label}</PaperLabel>
-      <FieldError id='estimate-email-error'>{error}</FieldError>
+      <PaperLabel htmlFor={`${idPrefix}-email`}>{label}</PaperLabel>
+      <FieldError id={`${idPrefix}-email-error`}>{error}</FieldError>
       <TextField
-        id='estimate-email'
+        id={`${idPrefix}-email`}
         fullWidth
         required
         placeholder={label}
@@ -164,7 +179,7 @@ export const PaperEmailField = ({ value, onChange, label, error, attempt }) => {
         slotProps={{
           htmlInput: {
             autoCapitalize: 'none',
-            'aria-describedby': error ? 'estimate-email-error' : undefined,
+            'aria-describedby': error ? `${idPrefix}-email-error` : undefined,
           },
         }}
       />
@@ -173,6 +188,7 @@ export const PaperEmailField = ({ value, onChange, label, error, attempt }) => {
 };
 
 export const PaperLocationFields = ({
+  idPrefix = 'estimate',
   state,
   city,
   onStateChange,
@@ -188,9 +204,9 @@ export const PaperLocationFields = ({
   return (
     <>
       <div className='hp-est-field'>
-        <PaperLabel id='estimate-state-label'>{t('estimatePage.form.state')}</PaperLabel>
+        <PaperLabel id={`${idPrefix}-state-label`}>{t('estimatePage.form.state')}</PaperLabel>
         <TextField
-          id='estimate-state'
+          id={`${idPrefix}-state`}
           select
           fullWidth
           required
@@ -202,7 +218,7 @@ export const PaperLocationFields = ({
           hiddenLabel
           slotProps={{
             select: {
-              labelId: 'estimate-state-label',
+              labelId: `${idPrefix}-state-label`,
               displayEmpty: true,
               renderValue: placeholderValue(statePlaceholder),
               MenuProps: { PaperProps: { style: { maxHeight: 300 }, sx: menuPaperSx } },
@@ -218,9 +234,9 @@ export const PaperLocationFields = ({
       </div>
 
       <div className='hp-est-field'>
-        <PaperLabel id='estimate-city-label'>{t('estimatePage.form.city')}</PaperLabel>
+        <PaperLabel id={`${idPrefix}-city-label`}>{t('estimatePage.form.city')}</PaperLabel>
         <TextField
-          id='estimate-city'
+          id={`${idPrefix}-city`}
           select
           fullWidth
           required
@@ -233,7 +249,7 @@ export const PaperLocationFields = ({
           hiddenLabel
           slotProps={{
             select: {
-              labelId: 'estimate-city-label',
+              labelId: `${idPrefix}-city-label`,
               displayEmpty: true,
               renderValue: placeholderValue(cityPlaceholder),
               MenuProps: { PaperProps: { sx: menuPaperSx } },
@@ -272,6 +288,7 @@ const optionSx = {
 };
 
 export const PaperProcedureField = ({
+  idPrefix = 'estimate',
   procedure,
   procedureOther,
   onProcedureChange,
@@ -295,10 +312,10 @@ export const PaperProcedureField = ({
   return (
     <>
       <div ref={wrapRef} className='hp-est-wide hp-est-field'>
-        <PaperLabel htmlFor='estimate-procedure'>{label}</PaperLabel>
-        <FieldError id='estimate-procedure-error'>{pickError}</FieldError>
+        <PaperLabel htmlFor={`${idPrefix}-procedure`}>{label}</PaperLabel>
+        <FieldError id={`${idPrefix}-procedure-error`}>{pickError}</FieldError>
         <Autocomplete
-          id='estimate-procedure'
+          id={`${idPrefix}-procedure`}
           options={procedureOptions}
           value={procedure || null}
           onChange={onProcedureChange}
@@ -357,7 +374,7 @@ export const PaperProcedureField = ({
               error={Boolean(pickError)}
               inputProps={{
                 ...params.inputProps,
-                'aria-describedby': pickError ? 'estimate-procedure-error' : undefined,
+                'aria-describedby': pickError ? `${idPrefix}-procedure-error` : undefined,
               }}
             />
           )}
@@ -366,10 +383,10 @@ export const PaperProcedureField = ({
 
       {isOtherSelected && (
         <div ref={otherRef} className='hp-est-wide hp-est-field'>
-          <PaperLabel htmlFor='estimate-procedure-other'>{procedureOtherLabel}</PaperLabel>
-          <FieldError id='estimate-procedure-other-error'>{otherError}</FieldError>
+          <PaperLabel htmlFor={`${idPrefix}-procedure-other`}>{procedureOtherLabel}</PaperLabel>
+          <FieldError id={`${idPrefix}-procedure-other-error`}>{otherError}</FieldError>
           <TextField
-            id='estimate-procedure-other'
+            id={`${idPrefix}-procedure-other`}
             fullWidth
             required
             multiline
@@ -383,7 +400,7 @@ export const PaperProcedureField = ({
             error={Boolean(otherError)}
             slotProps={{
               htmlInput: {
-                'aria-describedby': otherError ? 'estimate-procedure-other-error' : undefined,
+                'aria-describedby': otherError ? `${idPrefix}-procedure-other-error` : undefined,
               },
             }}
           />

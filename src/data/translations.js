@@ -4,6 +4,7 @@ export const translations = {
       home: 'Home',
       navigators: 'Your Health Navigator',
       medicalTravel: 'Medical Travel',
+      dental: 'Dental',
       procedures: 'Procedures',
       library: 'Library',
       speakWithNavigator: 'Free Consultation',
@@ -88,31 +89,31 @@ export const translations = {
           quote:
             "From the moment I arrived, they made me feel important. The nurses checked on me without me having to ask, and the surgeon explained everything clearly. I didn't feel rushed, but cared for at every moment.",
           name: 'Maria',
-          meta: 'Verified Patient • 2024 • Facebook',
+          meta: '2024 • Facebook',
         },
         {
           quote:
             'I thought I would only receive good medical care. What I didn’t expect was so much human warmth. The team was respectful, answered every question patiently, and my recovery felt safe.',
           name: 'Daniel',
-          meta: 'Verified Patient • November 2025 • Doctoralia',
+          meta: 'November 2025 • Doctoralia',
         },
         {
           quote:
             'What impressed me most was not just the professionalism, but the human aspect. From reception to nursing, they treated me like family. I went in nervous… I left grateful.',
           name: 'Elena',
-          meta: 'Verified Patient • November 2025 • Doctoralia',
+          meta: 'November 2025 • Doctoralia',
         },
         {
           quote:
             'I’ve had surgeries in other countries, but here was the first time I felt seen as a person, not just a file. The staff was always attentive, and the atmosphere helped me recover peacefully.',
           name: 'Javier',
-          meta: 'Verified Patient • 2024 • Facebook',
+          meta: '2024 • Facebook',
         },
         {
           quote:
             'Clean facilities, attentive service, and clear communication gave me confidence from the first minute. I never felt alone in the process. They were attentive to everything.',
           name: 'Rosa',
-          meta: 'Verified Patient • November 2025 • Doctoralia',
+          meta: 'November 2025 • Doctoralia',
         },
       ],
 
@@ -540,6 +541,7 @@ export const translations = {
       home: 'Inicio',
       navigators: 'Tu Navegador de Salud',
       medicalTravel: 'Viaje Medico',
+      dental: 'Dental',
       procedures: 'Procedimientos',
       library: 'Biblioteca',
       speakWithNavigator: 'Consulta Gratis',
@@ -630,31 +632,31 @@ export const translations = {
           quote:
             'Desde el momento en que llegue, me hicieron sentir importante. Las enfermeras me revisaban sin que yo tuviera que pedir, y el cirujano me explico todo claramente. No me senti apurada, sino cuidada en cada momento.',
           name: 'Maria',
-          meta: 'Paciente Verificada \u2022 2024 \u2022 Facebook',
+          meta: '2024 \u2022 Facebook',
         },
         {
           quote:
             'Pense que solo recibiria buena atencion medica. Lo que no esperaba era tanta calidez humana. El equipo fue respetuoso, respondio cada pregunta con paciencia y mi recuperacion se sintio segura.',
           name: 'Daniel',
-          meta: 'Paciente Verificado \u2022 Noviembre 2025 \u2022 Doctoralia',
+          meta: 'Noviembre 2025 \u2022 Doctoralia',
         },
         {
           quote:
             'Lo que mas me impresiono no fue solo el profesionalismo, sino el aspecto humano. Desde la recepcion hasta enfermeria, me trataron como familia. Entre nervioso... sali agradecido.',
           name: 'Elena',
-          meta: 'Paciente Verificada \u2022 Noviembre 2025 \u2022 Doctoralia',
+          meta: 'Noviembre 2025 \u2022 Doctoralia',
         },
         {
           quote:
             'He tenido cirugias en otros paises, pero aqui fue la primera vez que me senti visto como persona, no solo como un expediente. El personal siempre estuvo atento, y el ambiente me ayudo a recuperarme en paz.',
           name: 'Javier',
-          meta: 'Paciente Verificado \u2022 2024 \u2022 Facebook',
+          meta: '2024 \u2022 Facebook',
         },
         {
           quote:
             'Instalaciones limpias, servicio atento y comunicacion clara me dieron confianza desde el primer minuto. Nunca me senti solo en el proceso, estuvieron atentos a todo.',
           name: 'Rosa',
-          meta: 'Paciente Verificada \u2022 Noviembre 2025 \u2022 Doctoralia',
+          meta: 'Noviembre 2025 \u2022 Doctoralia',
         },
       ],
 
