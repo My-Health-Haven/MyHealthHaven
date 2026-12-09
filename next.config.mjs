@@ -14,11 +14,18 @@ const scriptSrc = [
   .filter(Boolean)
   .join(' ');
 
+// Google Analytics 4 through Google Tag Manager: gtm.js and the Google tag
+// (gtag/js) load from www.googletagmanager.com; GA4 sends its hits to
+// www.google-analytics.com or a regional host (region1.google-analytics.com),
+// and to *.analytics.google.com / analytics.google.com. No ad domains
+// (doubleclick, googleadservices, Meta, TikTok): those wait for the privacy
+// review, and GA4's Google signals stays off so it never needs them.
 const connectSrc = [
   "'self'",
   isDev && 'ws:',
   isDev && 'wss:',
-  'https://www.google-analytics.com',
+  'https://*.google-analytics.com',
+  'https://analytics.google.com',
   'https://*.analytics.google.com',
   'https://*.googletagmanager.com',
   'https://api.resend.com',

@@ -200,6 +200,46 @@ const verifyEmailDeliverability = async (email) => {
   return { ok: true, source: 'dns' };
 };
 
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\u0000-\u001f\u007f]/g;
+const GCLID_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+// Where the visitor came from, sent by the form's hidden fields. It goes into
+// the lead email for the team and nowhere else (not the confirmation email).
+const sanitizeAttribution = (payload = {}) => {
+  const field = (value, maxLength) =>
+    normalizeText(value, { maxLength }).replace(CONTROL_CHARS, '');
+  const landingPage = field(payload.landing_page, 300);
+  const gclid = field(payload.gclid, 200);
+  return {
+    landingPage: landingPage.startsWith('/') && !landingPage.startsWith('//') ? landingPage : '',
+    utmSource: field(payload.utm_source, 150),
+    utmMedium: field(payload.utm_medium, 150),
+    utmCampaign: field(payload.utm_campaign, 150),
+    utmTerm: field(payload.utm_term, 150),
+    utmContent: field(payload.utm_content, 150),
+    gclid: GCLID_PATTERN.test(gclid) ? gclid : '',
+  };
+};
+
+const ATTRIBUTION_LABELS = [
+  ['utmSource', 'UTM source'],
+  ['utmMedium', 'UTM medium'],
+  ['utmCampaign', 'UTM campaign'],
+  ['utmTerm', 'UTM term'],
+  ['utmContent', 'UTM content'],
+  ['gclid', 'gclid'],
+];
+
+// The landing page always shows; campaign rows only when they were captured.
+const attributionRows = (attribution = {}) => [
+  ['Landing page', attribution.landingPage || 'not captured'],
+  ...ATTRIBUTION_LABELS.filter(([key]) => attribution[key]).map(([key, label]) => [
+    label,
+    attribution[key],
+  ]),
+];
+
 const sanitizeEstimatePayload = (payload = {}) => ({
   name: normalizeText(payload.name, { maxLength: 120 }),
   email: normalizeText(payload.email, { maxLength: 254 }).toLowerCase(),
@@ -209,6 +249,7 @@ const sanitizeEstimatePayload = (payload = {}) => ({
   procedure: normalizeText(payload.procedure, { maxLength: 2000, keepLineBreaks: true }),
   language: normalizeText(payload.language, { maxLength: 8 }),
   website: normalizeText(payload.website, { maxLength: 120 }),
+  attribution: sanitizeAttribution(payload),
 });
 
 const validateEstimatePayload = (payload) => {
@@ -276,6 +317,7 @@ const buildEmailHtml = (payload, meta) => {
     ['State', payload.state],
     ['City', payload.city],
     ['Procedure', payload.procedure],
+    ...attributionRows(payload.attribution),
     ['IP', meta.clientIp],
   ];
   const htmlRows = rows
@@ -299,6 +341,9 @@ City: ${payload.city}
 Procedure:
 ${payload.procedure}
 
+${attributionRows(payload.attribution)
+  .map(([label, value]) => `${label}: ${value}`)
+  .join('\n')}
 IP: ${meta.clientIp}
 `;
 
