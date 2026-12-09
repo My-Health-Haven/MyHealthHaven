@@ -11,18 +11,24 @@ export const DENTAL_CSS = `
    to tick off against a written quote */
 .hh-check { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(27,69,96,.14); }
 .hh-check:last-child { border-bottom: 0; }
+.hh-row { border-bottom: 1px solid rgba(27,69,96,.14); }
+.hh-row:last-child { border-bottom: 0; }
+/* two-column lists: on one column (phones, tablets) the left column's last item keeps its rule */
+@media (max-width: 1023.98px) {
+  .hh-col:first-child > .hh-check:last-child, .hh-col:first-child > .hh-row:last-child { border-bottom: 1px solid rgba(27,69,96,.14); }
+}
 .hh-box { width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; border: 2px solid rgba(27,69,96,.45); background: #fffdf8; }
 
 /* the patient's case, step by step: luggage tags along a felt path (down the
    page on a phone and a laptop, across it on a wide screen) */
-.hh-route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 0; }
+.hh-route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; row-gap: 28px; padding: 0; }
 /* phones and tablets: one dashed segment from each pin to the next, so the line ends at the last pin */
 .hh-stop { position: relative; padding-left: 64px; }
 .hh-stop:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: -28px; border-left: 3px dashed #2fa8b0; transform-origin: top; }
 .hh-pin { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #2fa8b0; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,60,70,.25), 0 6px 14px -8px rgba(0,60,70,.7); }
 .hh-pin svg { width: 22px; height: 22px; }
 .hh-pin-home { background: #1b4560; }
-.hh-tag { position: relative; background: #fffaf1; border-radius: 12px; padding: 18px 20px 20px; box-shadow: 0 1px 0 rgba(70,50,30,.10), 0 18px 30px -22px rgba(70,50,30,.6); }
+.hh-tag { position: relative; box-sizing: border-box; height: 100%; background: #fffaf1; border-radius: 12px; padding: 18px 20px 20px; box-shadow: 0 1px 0 rgba(70,50,30,.10), 0 18px 30px -22px rgba(70,50,30,.6); }
 /* the tag's punched hole */
 .hh-tag::before { content: ""; position: absolute; top: 16px; right: 18px; width: 12px; height: 12px; border-radius: 50%; background: #f4eee5; box-shadow: inset 0 1px 2px rgba(70,50,30,.35); }
 @media (min-width: 1280px) {

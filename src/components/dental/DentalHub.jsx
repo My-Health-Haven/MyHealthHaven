@@ -12,7 +12,7 @@ import { DENTAL_CSS } from './dentalStyles';
 import QuoteCard from './QuoteCard';
 import StickyQuoteButton from './StickyQuoteButton';
 import { useDentalText } from './useDentalText';
-import { FinalSection, HeroActions, ProcessSection } from './DentalSections';
+import { FinalSection, HeroActions, ProcessSection, splitColumns } from './DentalSections';
 
 const HERO_FRAME = {
   src: '/pages/procedures-consult.webp',
@@ -93,30 +93,32 @@ export default function DentalHub() {
       <ProcessSection />
 
       <Sheet tone='kraft' id='compare' labelledBy='compare-title'>
-        <div className='grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16'>
-          <SectionHead
-            id='compare-title'
-            title={tx(DENTAL_HUB.compare.title)}
-            emphasis={tx(DENTAL_HUB.compare.emphasis)}
-            lead={tx(DENTAL_HUB.compare.lead)}
-          />
-          <div role='list' data-reveal='rise' className='hp-note rounded-[14px] px-5 py-2 sm:px-8'>
-            {DENTAL_HUB.checklist.map((point) => (
-              <div
-                role='listitem'
-                key={point.title.en}
-                className='border-0 border-b border-solid border-[rgba(27,69,96,0.14)] py-4 last:border-b-0'
-              >
-                <Link
-                  href={`${implants.path}#${point.anchor}`}
-                  className='font-semibold text-[#1b4560] underline decoration-[rgba(27,69,96,0.35)] underline-offset-4 hover:decoration-[#1b4560]'
-                >
-                  {tx(point.title)}
-                </Link>
-                <p className={`${cls.body} mt-1`}>{tx(point.body)}</p>
-              </div>
-            ))}
-          </div>
+        <SectionHead
+          id='compare-title'
+          title={tx(DENTAL_HUB.compare.title)}
+          emphasis={tx(DENTAL_HUB.compare.emphasis)}
+          lead={tx(DENTAL_HUB.compare.lead)}
+        />
+        <div
+          role='list'
+          data-reveal='rise'
+          className='hp-note mt-10 grid grid-cols-1 rounded-[14px] px-5 py-2 sm:px-8 lg:mt-12 lg:grid-cols-2 lg:gap-x-14'
+        >
+          {splitColumns(DENTAL_HUB.checklist).map((column, c) => (
+            <div role='none' key={c} className='hh-col'>
+              {column.map((point) => (
+                <div role='listitem' key={point.title.en} className='hh-row py-4'>
+                  <Link
+                    href={`${implants.path}#${point.anchor}`}
+                    className='font-semibold text-[#1b4560] underline decoration-[rgba(27,69,96,0.35)] underline-offset-4 hover:decoration-[#1b4560]'
+                  >
+                    {tx(point.title)}
+                  </Link>
+                  <p className={`${cls.body} mt-1`}>{tx(point.body)}</p>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </Sheet>
 

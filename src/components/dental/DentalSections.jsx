@@ -9,6 +9,7 @@ import {
   House,
   MessagesSquare,
   Plane,
+  Plus,
   Search,
 } from 'lucide-react';
 import Sheet from '@/components/paper/Sheet';
@@ -103,32 +104,44 @@ export function ProcessSection() {
 }
 
 /* what your quote spells out: a checklist to hold a written quote against */
+/*
+ * Split a list in two for desktop: the first half fills the left column, the
+ * rest the right one. Each column is its own stack, so a long line never
+ * leaves a gap in the other column. Still one list in reading order.
+ */
+export function splitColumns(items) {
+  const half = Math.ceil(items.length / 2);
+  return [items.slice(0, half), items.slice(half)];
+}
+
 export function QuoteLinesSection({ lines }) {
   const { tx } = useDentalText();
   return (
     <Sheet tone='kraft' id='included' labelledBy='included-title'>
-      <div className='grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16'>
-        <SectionHead
-          id='included-title'
-          title={tx(DENTAL_QUOTE_LINES.title)}
-          emphasis={tx(DENTAL_QUOTE_LINES.emphasis)}
-          lead={tx(DENTAL_QUOTE_LINES.lead)}
-        />
-        <div
-          role='list'
-          data-reveal='rise'
-          className='hp-note rounded-[14px] px-5 py-3 sm:px-8 sm:py-4'
-        >
-          {lines.map((line) => (
-            <div role='listitem' key={line.name.en} className='hh-check'>
-              <span aria-hidden='true' className='hh-box' />
-              <div>
-                <p className='m-0 font-semibold leading-[1.45] text-[#1b4560]'>{tx(line.name)}</p>
-                <p className={`${cls.body} mt-1`}>{tx(line.detail)}</p>
+      <SectionHead
+        id='included-title'
+        title={tx(DENTAL_QUOTE_LINES.title)}
+        emphasis={tx(DENTAL_QUOTE_LINES.emphasis)}
+        lead={tx(DENTAL_QUOTE_LINES.lead)}
+      />
+      <div
+        role='list'
+        data-reveal='rise'
+        className='hp-note mt-10 grid grid-cols-1 rounded-[14px] px-5 py-3 sm:px-8 sm:py-4 lg:mt-12 lg:grid-cols-2 lg:gap-x-14'
+      >
+        {splitColumns(lines).map((column, c) => (
+          <div role='none' key={c} className='hh-col'>
+            {column.map((line) => (
+              <div role='listitem' key={line.name.en} className='hh-check'>
+                <span aria-hidden='true' className='hh-box' />
+                <div>
+                  <p className='m-0 font-semibold leading-[1.45] text-[#1b4560]'>{tx(line.name)}</p>
+                  <p className={`${cls.body} mt-1`}>{tx(line.detail)}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
     </Sheet>
   );
@@ -284,6 +297,50 @@ export function useFaqItems(faqs) {
       </>
     ),
   }));
+}
+
+/*
+ * The questions under their heading, in two columns on desktop. Each column
+ * is its own stack, so opening a question only moves the ones below it.
+ * Native <details>, so they open with a keyboard and no JavaScript.
+ */
+export function DentalFaqs({ faqs }) {
+  const { tx } = useDentalText();
+  const columns = splitColumns(faqs);
+  return (
+    <Sheet tone='cream' labelledBy='faq-title'>
+      <SectionHead id='faq-title' title={tx(DENTAL_UI.faqTitle)} />
+      <div className='hp-faq mt-8 grid grid-cols-1 lg:mt-10 lg:grid-cols-2 lg:gap-x-14'>
+        {columns.map((column, c) => (
+          <div
+            key={c}
+            className={`border-0 border-solid border-[rgba(27,69,96,0.2)] ${c === 0 ? 'border-t' : 'lg:border-t'}`}
+          >
+            {column.map((faq) => (
+              <details
+                key={faq.question}
+                data-reveal='rise'
+                className='border-0 border-b border-solid border-[rgba(27,69,96,0.2)]'
+              >
+                <summary className='flex cursor-pointer items-start justify-between gap-6 rounded-[4px] py-5 text-[1.0625rem] font-semibold leading-[1.45] text-[#1b4560] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b4560]'>
+                  <h3 className='m-0 text-[inherit] font-[inherit] leading-[inherit]'>
+                    {faq.question}
+                  </h3>
+                  <span
+                    aria-hidden='true'
+                    className='hp-faq-icon mt-[-2px] grid size-8 shrink-0 place-items-center rounded-full bg-[rgba(0,121,107,0.1)] text-[#00796b]'
+                  >
+                    <Plus className='size-4' />
+                  </span>
+                </summary>
+                <p className={`${cls.body} max-w-[38rem] pb-6 pr-0 sm:pr-14`}>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Sheet>
+  );
 }
 
 /* the last word: the form again, and the other dental pages */

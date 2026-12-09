@@ -2,7 +2,6 @@
 
 import PaperPage from '@/components/paper/PaperPage';
 import FormSheet from '@/components/estimate-paper/FormSheet';
-import ArticleFaqs from '@/components/library-paper/ArticleFaqs';
 import {
   DENTAL_HUB_PATH,
   DENTAL_PROCEDURE_PAGES,
@@ -21,6 +20,7 @@ import {
   ProcessSection,
   QuoteLinesSection,
   SafetySection,
+  DentalFaqs,
   useFaqItems,
 } from './DentalSections';
 
@@ -81,7 +81,7 @@ export default function DentalProcedurePage({ slug }) {
       <DentistSection />
       <AftercareSection />
       <SafetySection />
-      <ArticleFaqs id='faq-title' title={tx(DENTAL_UI.faqTitle)} faqs={faqs} tone='cream' />
+      <DentalFaqs faqs={faqs} />
       <FinalSection
         title={page.final.title}
         emphasis={page.final.emphasis}
