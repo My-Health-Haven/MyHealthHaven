@@ -30,13 +30,35 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import EmailIcon from '@mui/icons-material/Email';
 
 const HEALTH_NAVIGATOR_EMAIL = 'healthnavigator@myhealthhaven.org';
+/* The full desktop menu needs about 1,280px on one line (measured with the Dental
+   link in). Below that its labels used to wrap onto two lines and, under ~1,000px,
+   push the page sideways, so the drawer menu takes over until it fits (1,300px
+   leaves room for a classic 17px Windows scrollbar). */
+const DESKTOP_NAV_MIN_WIDTH = 1300;
+/* Dental points at the dental group of the procedures index until /dental exists. */
+const DENTAL_HREF = '/procedures#dental';
+
+/* The phone/email strip: 12px minimum text, and each link a 44px-tall tap target
+   (the strip's own height). */
+const stripLinkSx = {
+  color: 'white',
+  textDecoration: 'none',
+  fontWeight: 500,
+  fontSize: { xs: '0.75rem', sm: '0.8125rem' },
+  lineHeight: 1.2,
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 44,
+  whiteSpace: 'nowrap',
+  '&:focus-visible': { outline: '2px solid white', outlineOffset: '2px', borderRadius: '3px' },
+};
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [useInverseNav, setUseInverseNav] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down(DESKTOP_NAV_MIN_WIDTH));
   const pathname = usePathname();
   const { language, selectLanguage, t } = useLanguage();
 
@@ -62,6 +84,7 @@ const Navbar = () => {
   const navItems = [
     { label: t('navbar.navigators'), href: '/navigators' },
     { label: t('navbar.medicalTravel'), href: '/medical-travel' },
+    { label: t('navbar.dental'), href: DENTAL_HREF },
     { label: t('navbar.procedures'), href: '/procedures' },
     { label: t('navbar.library'), href: '/library' },
   ];
@@ -90,7 +113,9 @@ const Navbar = () => {
       const box = header.getBoundingClientRect();
       const y = Math.max(0, box.top + box.height / 2);
       const navy = [0.15, 0.5, 0.85].filter((fx) => {
-        const under = document.elementsFromPoint(window.innerWidth * fx, y).find((el) => !header.contains(el));
+        const under = document
+          .elementsFromPoint(window.innerWidth * fx, y)
+          .find((el) => !header.contains(el));
         return Boolean(under && under.closest('.hp-navy, .hf-footer'));
       }).length;
       setUseInverseNav(navy >= 2);
@@ -184,7 +209,12 @@ const Navbar = () => {
             color='primary'
             component={Link}
             href='/estimate'
-            sx={{ bgcolor: '#00796b', boxShadow: 'none', '&:hover': { bgcolor: '#00695c', boxShadow: 'none' }, color: 'white' }}
+            sx={{
+              bgcolor: '#00796b',
+              boxShadow: 'none',
+              '&:hover': { bgcolor: '#00695c', boxShadow: 'none' },
+              color: 'white',
+            }}
           >
             {t('navbar.freeEstimate')}
           </Button>
@@ -195,29 +225,26 @@ const Navbar = () => {
 
   return (
     <>
-      <Box sx={{ bgcolor: 'primary.main', color: 'white', py: 0.5 }}>
+      <Box sx={{ bgcolor: 'primary.main', color: 'white' }}>
         <Container maxWidth='xl'>
-          <Stack direction='row' spacing={3} justifyContent='flex-start' alignItems='center'>
-            <Stack direction='row' spacing={1} alignItems='center'>
+          <Stack
+            direction='row'
+            alignItems='center'
+            sx={{
+              columnGap: { xs: 1.5, sm: 3 },
+              justifyContent: { xs: 'space-between', sm: 'flex-start' },
+            }}
+          >
+            <Stack direction='row' alignItems='center' sx={{ columnGap: 1, minWidth: 0 }}>
               <PhoneIcon
                 fontSize='small'
                 sx={{ fontSize: 16, display: { xs: 'none', sm: 'inline-flex' } }}
               />
-              <Typography
-                variant='caption'
-                component='a'
-                href='tel:+12142763928'
-                sx={{
-                  color: 'white',
-                  textDecoration: 'none',
-                  fontWeight: 500,
-                  fontSize: { xs: '0.68rem', sm: '0.75rem' },
-                }}
-              >
+              <Typography variant='caption' component='a' href='tel:+12142763928' sx={stripLinkSx}>
                 +1 (214) 276 3928
               </Typography>
             </Stack>
-            <Stack direction='row' spacing={1} alignItems='center'>
+            <Stack direction='row' alignItems='center' sx={{ columnGap: 1, minWidth: 0 }}>
               <EmailIcon
                 fontSize='small'
                 sx={{ fontSize: 16, display: { xs: 'none', sm: 'inline-flex' } }}
@@ -227,12 +254,7 @@ const Navbar = () => {
                 component='a'
                 href={`mailto:${HEALTH_NAVIGATOR_EMAIL}`}
                 onClick={handleEmailClick}
-                sx={{
-                  color: 'white',
-                  textDecoration: 'none',
-                  fontWeight: 500,
-                  fontSize: { xs: '0.68rem', sm: '0.75rem' },
-                }}
+                sx={{ ...stripLinkSx, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}
               >
                 {HEALTH_NAVIGATOR_EMAIL}
               </Typography>
@@ -267,15 +289,27 @@ const Navbar = () => {
             {isMobile ? (
               <IconButton
                 color='inherit'
-                aria-label='open drawer'
-                edge='start'
+                aria-label={language === 'es' ? 'Abrir el menú' : 'Open the menu'}
+                aria-expanded={mobileOpen}
+                edge='end'
                 onClick={handleDrawerToggle}
-                sx={{ color: useInverseNav ? 'common.white' : 'text.primary' }}
+                sx={{
+                  width: 48,
+                  height: 48,
+                  color: useInverseNav ? 'common.white' : 'text.primary',
+                }}
               >
-                <MenuIcon sx={{ fontSize: '1.25rem' }} />
+                <MenuIcon sx={{ fontSize: '1.5rem' }} />
               </IconButton>
             ) : (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 0.5,
+                  '& .MuiButton-root': { whiteSpace: 'nowrap' },
+                }}
+              >
                 {/* Home Dropdown - Split Button */}
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                   <Button
@@ -365,7 +399,7 @@ const Navbar = () => {
                   component={Link}
                   href='/estimate'
                   sx={{
-                    ml: 2,
+                    ml: 1,
                     /* the brand teal one step deeper: white text at 5.3:1 (theme #00897b is 4.3:1) */
                     bgcolor: '#00796b',
                     boxShadow: 'none',
@@ -388,7 +422,7 @@ const Navbar = () => {
           }}
           anchor='right'
           sx={{
-            display: { xs: 'block', md: 'none' },
+            [theme.breakpoints.up(DESKTOP_NAV_MIN_WIDTH)]: { display: 'none' },
             '& .MuiDrawer-paper': {
               boxSizing: 'border-box',
               width: 240,

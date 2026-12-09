@@ -369,15 +369,15 @@ const buildUserConfirmationHtml = (payload) => {
       <tr><td style="padding:4px 10px 4px 0;font-weight:600;">${isEs ? 'Telefono' : 'Phone'}:</td><td style="padding:4px 0;">${escapeHtml(payload.phone)}</td></tr>
     </table>
     <p style="margin-top:20px;">${closing}</p>
-    <p style="margin-top:24px;color:#555;font-size:12px;">MyHealth Haven Management, LLC</p>
+    <p style="margin-top:24px;color:#555;font-size:12px;">My Health Haven Management, LLC</p>
   </div>`;
 };
 
 const buildUserConfirmationText = (payload) => {
   const isEs = payload.language === 'es';
   return isEs
-    ? `Hola ${payload.name},\n\nGracias por solicitar una estimacion gratuita en MyHealth Haven. Hemos recibido su solicitud y nuestro Health Navigator se comunicara con usted en breve con una cotizacion detallada.\n\nResumen de su solicitud:\n- Procedimiento: ${payload.procedure}\n- Estado: ${payload.state}\n- Ciudad: ${payload.city}\n- Telefono: ${payload.phone}\n\nSi tiene preguntas urgentes, responda a este correo o llamenos al +1 (214) 276 3928.\n\nMyHealth Haven Management, LLC`
-    : `Hi ${payload.name},\n\nThanks for requesting a free estimate from MyHealth Haven. We have received your request and our Health Navigator will follow up shortly with a detailed quote.\n\nYour request summary:\n- Procedure: ${payload.procedure}\n- State: ${payload.state}\n- City: ${payload.city}\n- Phone: ${payload.phone}\n\nIf you have urgent questions, reply to this email or call us at +1 (214) 276 3928.\n\nMyHealth Haven Management, LLC`;
+    ? `Hola ${payload.name},\n\nGracias por solicitar una estimacion gratuita en MyHealth Haven. Hemos recibido su solicitud y nuestro Health Navigator se comunicara con usted en breve con una cotizacion detallada.\n\nResumen de su solicitud:\n- Procedimiento: ${payload.procedure}\n- Estado: ${payload.state}\n- Ciudad: ${payload.city}\n- Telefono: ${payload.phone}\n\nSi tiene preguntas urgentes, responda a este correo o llamenos al +1 (214) 276 3928.\n\nMy Health Haven Management, LLC`
+    : `Hi ${payload.name},\n\nThanks for requesting a free estimate from MyHealth Haven. We have received your request and our Health Navigator will follow up shortly with a detailed quote.\n\nYour request summary:\n- Procedure: ${payload.procedure}\n- State: ${payload.state}\n- City: ${payload.city}\n- Phone: ${payload.phone}\n\nIf you have urgent questions, reply to this email or call us at +1 (214) 276 3928.\n\nMy Health Haven Management, LLC`;
 };
 
 const SAME_ORIGIN_FALLBACK = 'https://www.myhealthhaven.org';

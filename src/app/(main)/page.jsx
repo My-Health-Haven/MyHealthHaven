@@ -9,13 +9,12 @@ import { HOME_FAQ_COUNT, translations } from '@/data/translations';
 import Home from '@/views/Home';
 import JsonLd from '@/components/JsonLd';
 
-const HOME_TITLE = 'MyHealth Haven | Medical Care in Mexico for U.S. Patients';
+const HOME_TITLE = 'Medical & Dental Care in Cancún, Mexico | MyHealth Haven';
 
 export const metadata = {
-  // No `title` here on purpose. The root layout's `title.template` appends
-  // " | MyHealth Haven" to any title a page sets, which gave the home page a
-  // doubled brand. Omitting it falls back to the root `title.default`, which is
-  // used verbatim.
+  // `absolute` skips the root layout's `title.template`, which would otherwise
+  // append a second " | MyHealth Haven".
+  title: { absolute: HOME_TITLE },
   description: DEFAULT_META_DESCRIPTION,
   alternates: {
     canonical: SITE_ORIGIN,
