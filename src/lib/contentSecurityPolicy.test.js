@@ -30,7 +30,7 @@ const allows = (sources, url) => {
 describe('Content-Security-Policy for Google Analytics 4', () => {
   it('lets GTM and the Google tag load', async () => {
     const { 'script-src': scriptSrc } = await directives();
-    expect(allows(scriptSrc, 'https://www.googletagmanager.com/gtm.js?id=GTM-NN6Q7KNR')).toBe(true);
+    expect(allows(scriptSrc, 'https://www.googletagmanager.com/gtm.js?id=GTM-PT7KK8FT')).toBe(true);
     expect(allows(scriptSrc, 'https://www.googletagmanager.com/gtag/js?id=G-TEST')).toBe(true);
   });
 
