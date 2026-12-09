@@ -34,6 +34,13 @@ describe('Content-Security-Policy for Google Analytics 4', () => {
     expect(allows(scriptSrc, 'https://www.googletagmanager.com/gtag/js?id=G-TEST')).toBe(true);
   });
 
+  it('lets Tag Manager Preview mode load its debug panel', async () => {
+    const { 'script-src': scriptSrc, 'style-src': styleSrc } = await directives();
+    expect(allows(scriptSrc, 'https://tagmanager.google.com/debug/badge.js')).toBe(true);
+    expect(allows(styleSrc, 'https://www.googletagmanager.com/debug/badge.css')).toBe(true);
+    expect(allows(styleSrc, 'https://tagmanager.google.com/debug/badge.css')).toBe(true);
+  });
+
   it('lets GA4 send hits to every collection host', async () => {
     const { 'connect-src': connectSrc } = await directives();
     for (const url of [

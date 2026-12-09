@@ -10,6 +10,8 @@ const scriptSrc = [
   isDev && "'unsafe-eval'",
   'https://www.googletagmanager.com',
   'https://www.google-analytics.com',
+  // Tag Manager's Preview (debug) mode, used to test tags before publishing
+  'https://tagmanager.google.com',
 ]
   .filter(Boolean)
   .join(' ');
@@ -42,7 +44,7 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com",
   `script-src ${scriptSrc}`,
   `connect-src ${connectSrc}`,
   "frame-src 'self' https://www.google.com https://maps.google.com https://calendar.google.com",
