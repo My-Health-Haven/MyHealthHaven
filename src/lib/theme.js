@@ -57,6 +57,9 @@ const listSurfaceStyles = {
 
 // Theme configuration
 const theme = createTheme({
+  // dropdown menus, pickers and dialogs open above the analytics banner
+  // (12000) and the WhatsApp button (9999), so nothing covers an open list
+  zIndex: { modal: 13000 },
   palette: {
     primary: {
       main: '#00897B', // Teal from logo
@@ -148,6 +151,11 @@ const theme = createTheme({
       styleOverrides: {
         paper: {
           ...listSurfaceStyles,
+          // long menus (50 states, a state's cities) scroll inside the box;
+          // the shared surface's overflow: hidden made them unscrollable
+          overflowX: 'hidden',
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
         },
         list: {
           padding: 6,

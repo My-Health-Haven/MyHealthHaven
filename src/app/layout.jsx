@@ -8,9 +8,11 @@ import {
   createWebsiteSchema,
 } from '@/lib/siteSeo';
 
+// Inter is a variable font: load it whole, without a weight list. Asking
+// Google for fixed weights sometimes returns font links the Turbopack build
+// can't load (vercel/next.js#99114), which failed the Vercel build.
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-inter',
 });
