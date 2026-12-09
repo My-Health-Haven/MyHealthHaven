@@ -366,7 +366,7 @@ interface MedicalWebPageSchemaArgs {
   name: string;
   description: string;
   about: string;
-  reviewerName: string;
+  reviewerName?: string;
   image?: string;
 }
 
@@ -388,7 +388,8 @@ export const createMedicalWebPageSchema = ({
   '@type': 'MedicalWebPage',
   about: { '@type': 'MedicalProcedure', name: about },
   specialty: 'https://schema.org/Dentistry',
-  reviewedBy: { '@type': 'Person', name: reviewerName },
+  // only when a named professional has actually reviewed the page
+  ...(reviewerName ? { reviewedBy: { '@type': 'Person', name: reviewerName } } : {}),
 });
 
 export const createCollectionPageSchema = ({

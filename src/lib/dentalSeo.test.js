@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as DENTAL from '@/data/dentalPages';
 import { DENTAL_PAGES_LIVE, DENTAL_PROCEDURE_PAGES } from '@/data/dentalPages';
 import { ORGANIZATION_ID, PUBLIC_ROUTE_DEFINITIONS, SITEMAP_ROUTE_DEFINITIONS } from './siteSeo';
 import { dentalHubMetadata, dentalPageMetadata, dentalPageSchemas } from './dentalSeo';
@@ -26,11 +27,11 @@ describe('dental pages', () => {
     });
   });
 
-  it('describe each page as a MedicalWebPage with a reviewer, a breadcrumb and the Organization @id, and no prices', () => {
+  it('describe each page as a MedicalWebPage with a breadcrumb and the Organization @id, no placeholder reviewer and no prices', () => {
     for (const page of DENTAL_PROCEDURE_PAGES) {
       const [webPage, breadcrumb] = dentalPageSchemas(page.slug);
       expect(webPage['@type']).toBe('MedicalWebPage');
-      expect(webPage.reviewedBy['@type']).toBe('Person');
+      expect(webPage.reviewedBy).toBeUndefined();
       expect(webPage.publisher).toEqual({ '@id': ORGANIZATION_ID });
       expect(breadcrumb['@type']).toBe('BreadcrumbList');
       expect(breadcrumb.itemListElement).toHaveLength(3);
@@ -39,9 +40,25 @@ describe('dental pages', () => {
     }
   });
 
-  it('carry no prices in their copy', () => {
-    const json = JSON.stringify(DENTAL_PROCEDURE_PAGES);
+  it('carry no prices and no placeholders in their copy', () => {
+    const json = JSON.stringify(DENTAL);
     expect(json).not.toMatch(/\$\s?\d|\bUSD\b|\bMXN\b|from \$|\d+\s?%/i);
+    expect(json).not.toMatch(/TO CONFIRM/);
+  });
+
+  it('have every visible line in English and Spanish', () => {
+    const missing = [];
+    const walk = (value, path) => {
+      if (Array.isArray(value)) return value.forEach((item, i) => walk(item, `${path}[${i}]`));
+      if (!value || typeof value !== 'object') return undefined;
+      if ('en' in value || 'es' in value) {
+        if (!value.en?.trim() || !value.es?.trim()) missing.push(path);
+        return undefined;
+      }
+      return Object.entries(value).forEach(([key, item]) => walk(item, `${path}.${key}`));
+    };
+    walk(DENTAL, 'dental');
+    expect(missing).toEqual([]);
   });
 
   it('preselect a catalog procedure on every page', () => {

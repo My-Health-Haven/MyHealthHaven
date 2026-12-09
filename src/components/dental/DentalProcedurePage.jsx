@@ -6,45 +6,59 @@ import ArticleFaqs from '@/components/library-paper/ArticleFaqs';
 import {
   DENTAL_HUB_PATH,
   DENTAL_PROCEDURE_PAGES,
-  VETTING_PATH,
+  DENTAL_UI,
   getDentalPage,
 } from '@/data/dentalPages';
 import { DENTAL_CSS } from './dentalStyles';
 import QuoteCard from './QuoteCard';
 import StickyQuoteButton from './StickyQuoteButton';
+import { useDentalText } from './useDentalText';
 import {
   AftercareSection,
+  DentistSection,
   FinalSection,
   HeroActions,
-  HowSection,
-  IncludedSection,
-  MaterialsSection,
+  ProcessSection,
+  QuoteLinesSection,
   SafetySection,
-  StoriesSection,
-  TripsSection,
-  WhoSection,
-  faqItems,
+  useFaqItems,
 } from './DentalSections';
 
 const HERO_FRAME = {
   src: '/home/step-travel.webp',
-  alt: 'Illustration from the MyHealth Haven film: one route links the first consultation, care in Cancún and the patient back home.',
+  alt: {
+    en: 'Illustration from the MyHealth Haven film: one route links the first consultation, care in Cancún and the patient back home.',
+    es: 'Ilustración de la película de MyHealth Haven: una ruta une la primera consulta, la atención en Cancún y al paciente de vuelta en casa.',
+  },
 };
 
 /*
- * One dental procedure page, in the order the brief sets: the intro with the
- * main button and the reviewer line; the quote form (beside the intro on a
- * desktop, straight after it on a phone); what's included; the trips (the
- * page's signature piece); materials; aftercare; who treats you; safety;
- * stories; how it works; FAQ; and the form again with the other dental pages.
+ * One dental procedure page: the intro and main button with the quote form
+ * (beside the intro on a desktop, straight after it on a phone); the patient's
+ * case step by step (the page's signature piece); what the quote should spell
+ * out; how we choose the dentist; after you fly home; is it safe (the CDC);
+ * the FAQ; and the form again with the other dental pages.
  */
 export default function DentalProcedurePage({ slug }) {
+  const { tx } = useDentalText();
   const page = getDentalPage(slug);
-  const kind = page.faqNames.kind;
-  const others = DENTAL_PROCEDURE_PAGES.filter((other) => other.slug !== slug).map((other) => ({
-    href: other.path,
-    label: `${other.shortName} in Cancún`,
-  }));
+  const faqs = useFaqItems(page.faqs);
+  const quote = (id) => (
+    <QuoteCard
+      id={id}
+      idPrefix={id}
+      title={tx(page.quoteTitle)}
+      procedure={page.procedure}
+      submitLabel={tx(page.cta)}
+    />
+  );
+  const links = [
+    ...DENTAL_PROCEDURE_PAGES.filter((other) => other.slug !== slug).map((other) => ({
+      href: other.path,
+      label: `${tx(other.shortName)} ${tx(DENTAL_UI.inCancun)}`,
+    })),
+    { href: DENTAL_HUB_PATH, label: tx(DENTAL_UI.allDental) },
+  ];
 
   return (
     <PaperPage>
@@ -52,53 +66,31 @@ export default function DentalProcedurePage({ slug }) {
       <FormSheet
         id='hp-page-title'
         layout='side'
-        title={page.h1.title}
-        emphasis={page.h1.emphasis}
-        lead={page.intro}
+        title={tx(page.h1.title)}
+        emphasis={tx(page.h1.emphasis)}
+        lead={tx(page.intro)}
         after={<HeroActions cta={page.cta} />}
-        frame={HERO_FRAME}
+        frame={{ src: HERO_FRAME.src, alt: tx(HERO_FRAME.alt) }}
         frameSizes='(min-width: 1024px) 560px, (min-width: 768px) 704px, 100vw'
       >
-        <QuoteCard
-          id='quote'
-          idPrefix='quote'
-          title={page.quoteTitle}
-          procedure={page.procedure}
-          submitLabel={page.cta}
-        />
+        {quote('quote')}
       </FormSheet>
 
-      <IncludedSection items={page.included} excluded={page.excluded} />
-      <TripsSection trips={page.trips} kind={kind} />
-      <MaterialsSection materials={page.materials} />
-      <AftercareSection kind={kind} />
-      <WhoSection who={page.who} vettingPath={VETTING_PATH} />
-      <SafetySection safety={page.safety} />
-      <StoriesSection stories={page.stories} />
-      <HowSection />
-      <ArticleFaqs
-        id='faq-title'
-        title='Common questions'
-        faqs={faqItems(page.faqs)}
-        tone='cream'
-      />
+      <ProcessSection />
+      <QuoteLinesSection lines={page.quoteLines} />
+      <DentistSection />
+      <AftercareSection />
+      <SafetySection />
+      <ArticleFaqs id='faq-title' title={tx(DENTAL_UI.faqTitle)} faqs={faqs} tone='cream' />
       <FinalSection
-        title='Ready for your'
-        emphasis={`${page.quoteTitle.replace(/^Your /, '')}?`}
-        links={[...others, { href: DENTAL_HUB_PATH, label: 'All dental care in Cancún' }]}
-        quote={
-          <QuoteCard
-            id='quote-end'
-            idPrefix='quote-end'
-            title={page.quoteTitle}
-            procedure={page.procedure}
-            submitLabel={page.cta}
-          />
-        }
+        title={page.final.title}
+        emphasis={page.final.emphasis}
+        links={links}
+        quote={quote('quote-end')}
       />
 
       <StickyQuoteButton
-        label='Get my dental quote'
+        label={tx(DENTAL_UI.stickyLabel)}
         targets={['quote', 'quote-end']}
         watch={['hp-page-title']}
       />

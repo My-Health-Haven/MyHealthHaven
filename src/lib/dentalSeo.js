@@ -1,4 +1,4 @@
-import { DENTAL_HUB, DENTAL_PAGES_LIVE, REVIEWER, getDentalPage } from '@/data/dentalPages';
+import { DENTAL_HUB, DENTAL_PAGES_LIVE, getDentalPage } from '@/data/dentalPages';
 import {
   createBreadcrumbSchema,
   createCollectionPageSchema,
@@ -6,7 +6,7 @@ import {
   getCanonicalUrl,
 } from '@/lib/siteSeo';
 
-/* noindex until the team confirms the content (DENTAL_PAGES_LIVE) */
+/* noindex until the team has read the pages (DENTAL_PAGES_LIVE) */
 const robots = DENTAL_PAGES_LIVE ? {} : { robots: { index: false, follow: true } };
 
 const metadataFor = ({ path, metaTitle, metaDescription }) => {
@@ -44,12 +44,11 @@ export const dentalPageSchemas = (slug) => {
       name: page.metaTitle,
       description: page.metaDescription,
       about: page.schemaName,
-      reviewerName: REVIEWER.name,
     }),
     createBreadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Dental care', path: DENTAL_HUB.path },
-      { name: page.shortName, path: page.path },
+      { name: page.shortName.en, path: page.path },
     ]),
   ];
 };
