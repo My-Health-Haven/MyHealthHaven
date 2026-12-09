@@ -14,6 +14,7 @@ import { FORM_PAPER_CSS } from './formPaperStyles';
  * - layout 'below': on desktop the frame stands beside the words, the panel
  *   runs the full width under them (a wide calendar).
  * - sub: a second line in the display face; lead: a paragraph in the body face.
+ * - after: anything that follows the lead in the words column (actions, a note).
  *
  * PageHero cannot do this (its frame always follows the words and it has no
  * panel slot), hence this local version.
@@ -28,6 +29,7 @@ export default function FormSheet({
   frameSizes,
   layout = 'side',
   tone = 'cream',
+  after,
   children,
 }) {
   return (
@@ -59,6 +61,7 @@ export default function FormSheet({
           {lead ? (
             <p className={`hp-load hp-load-3 ${cls.lead} mt-3 lg:mt-4 lg:max-w-[36rem]`}>{lead}</p>
           ) : null}
+          {after ? <div className='hp-load hp-load-3'>{after}</div> : null}
         </div>
 
         <div className='hp-fs-panel hp-load hp-load-3'>{children}</div>

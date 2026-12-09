@@ -1,4 +1,5 @@
 import { LIBRARY_ARTICLES, getLibraryArticlePath } from '../data/libraryContent.js';
+import { DENTAL_HUB_PATH, DENTAL_PAGES_LIVE, DENTAL_PROCEDURE_PAGES } from '../data/dentalPages.js';
 
 export const SITE_NAME = 'MyHealth Haven';
 export const SITE_LEGAL_NAME = 'My Health Haven Management, LLC';
@@ -186,6 +187,17 @@ export const PUBLIC_ROUTE_DEFINITIONS: RouteDefinition[] = (
         indexable: article.noindex !== true,
       })
     ),
+    // Dental pages: noindex and out of the sitemap until the team confirms
+    // their [TO CONFIRM] content (DENTAL_PAGES_LIVE in data/dentalPages.js).
+    ...[DENTAL_HUB_PATH, ...DENTAL_PROCEDURE_PAGES.map((page: { path: string }) => page.path)].map(
+      (path) => ({
+        path,
+        changefreq: 'monthly' as const,
+        priority: path === DENTAL_HUB_PATH ? '0.9' : '0.8',
+        prerender: true,
+        indexable: DENTAL_PAGES_LIVE,
+      })
+    ),
     {
       path: '/estimate',
       changefreq: 'monthly',
@@ -347,6 +359,36 @@ export const createWebPageSchema = ({
   isPartOf: { '@id': WEBSITE_ID },
   publisher: organizationRef(),
   inLanguage: 'en-US',
+});
+
+interface MedicalWebPageSchemaArgs {
+  path: string;
+  name: string;
+  description: string;
+  about: string;
+  reviewerName: string;
+  image?: string;
+}
+
+/*
+ * A dental (or other medical) page: MedicalWebPage, the procedure it is about,
+ * and who reviewed it. Never offers, prices or priceRange. The reviewer and the
+ * review date come from the team; until then the name is a [TO CONFIRM]
+ * placeholder and lastReviewed is left out (it must be a real date).
+ */
+export const createMedicalWebPageSchema = ({
+  path,
+  name,
+  description,
+  about,
+  reviewerName,
+  image = DEFAULT_OG_IMAGE,
+}: MedicalWebPageSchemaArgs): Record<string, unknown> => ({
+  ...createWebPageSchema({ path, name, description, image }),
+  '@type': 'MedicalWebPage',
+  about: { '@type': 'MedicalProcedure', name: about },
+  specialty: 'https://schema.org/Dentistry',
+  reviewedBy: { '@type': 'Person', name: reviewerName },
 });
 
 export const createCollectionPageSchema = ({

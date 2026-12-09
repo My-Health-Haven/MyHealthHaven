@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { DENTAL_PAGES_LIVE, DENTAL_PROCEDURE_PAGES } from '@/data/dentalPages';
+import { ORGANIZATION_ID, PUBLIC_ROUTE_DEFINITIONS, SITEMAP_ROUTE_DEFINITIONS } from './siteSeo';
+import { dentalHubMetadata, dentalPageMetadata, dentalPageSchemas } from './dentalSeo';
+import { resolveProcedureParam } from './procedureParam';
+
+const DENTAL_PATHS = ['/dental', ...DENTAL_PROCEDURE_PAGES.map((page) => page.path)];
+
+describe('dental pages', () => {
+  it('are public routes but stay out of the sitemap until the content is confirmed', () => {
+    expect(DENTAL_PAGES_LIVE).toBe(false);
+    const publicPaths = PUBLIC_ROUTE_DEFINITIONS.map((route) => route.path);
+    const sitemapPaths = SITEMAP_ROUTE_DEFINITIONS.map((route) => route.path);
+    for (const path of DENTAL_PATHS) {
+      expect(publicPaths).toContain(path);
+      expect(sitemapPaths).not.toContain(path);
+    }
+  });
+
+  it('are noindex while not live, with the brief’s implants title', () => {
+    expect(dentalHubMetadata().robots).toEqual({ index: false, follow: true });
+    const implants = dentalPageMetadata('dental-implants-cancun');
+    expect(implants.robots).toEqual({ index: false, follow: true });
+    expect(implants.title).toEqual({
+      absolute: 'Dental Implants in Cancún: What’s Included, Warranty & Aftercare | MyHealth Haven',
+    });
+  });
+
+  it('describe each page as a MedicalWebPage with a reviewer, a breadcrumb and the Organization @id, and no prices', () => {
+    for (const page of DENTAL_PROCEDURE_PAGES) {
+      const [webPage, breadcrumb] = dentalPageSchemas(page.slug);
+      expect(webPage['@type']).toBe('MedicalWebPage');
+      expect(webPage.reviewedBy['@type']).toBe('Person');
+      expect(webPage.publisher).toEqual({ '@id': ORGANIZATION_ID });
+      expect(breadcrumb['@type']).toBe('BreadcrumbList');
+      expect(breadcrumb.itemListElement).toHaveLength(3);
+      const json = JSON.stringify([webPage, breadcrumb]);
+      expect(json).not.toMatch(/offers|priceRange|"price"|\$\d/);
+    }
+  });
+
+  it('carry no prices in their copy', () => {
+    const json = JSON.stringify(DENTAL_PROCEDURE_PAGES);
+    expect(json).not.toMatch(/\$\s?\d|\bUSD\b|\bMXN\b|from \$|\d+\s?%/i);
+  });
+
+  it('preselect a catalog procedure on every page', () => {
+    for (const page of DENTAL_PROCEDURE_PAGES) {
+      expect(resolveProcedureParam(page.procedure), page.slug).not.toBe('');
+    }
+    expect(resolveProcedureParam('all-on-4')).toBe('All-on-4');
+  });
+});

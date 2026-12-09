@@ -12,6 +12,7 @@ const ALIASES = {
   implants: 'den-implants-grafting',
   'dental-crowns': 'den-crowns',
   'dental-veneers': 'den-veneers',
+  'all-on-four': 'den-all-on-4',
 };
 
 export const slugify = (value) =>

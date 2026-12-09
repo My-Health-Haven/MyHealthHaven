@@ -35,8 +35,8 @@ const HEALTH_NAVIGATOR_EMAIL = 'healthnavigator@myhealthhaven.org';
    push the page sideways, so the drawer menu takes over until it fits (1,300px
    leaves room for a classic 17px Windows scrollbar). */
 const DESKTOP_NAV_MIN_WIDTH = 1300;
-/* Dental points at the dental group of the procedures index until /dental exists. */
-const DENTAL_HREF = '/procedures#dental';
+/* Dental opens the dental hub (src/data/dentalPages.js). */
+const DENTAL_HREF = '/dental';
 
 /* The phone/email strip: 12px minimum text, and each link a 44px-tall tap target
    (the strip's own height). */

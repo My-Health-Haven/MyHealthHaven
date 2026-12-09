@@ -68,6 +68,7 @@ const AnalyticsConsent = () => {
 
   return (
     <Box
+      className='hh-consent'
       sx={{
         position: 'fixed',
         left: 16,

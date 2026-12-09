@@ -207,6 +207,14 @@ export const PROCEDURES = [
     visible: true,
   },
   {
+    procedure_id: 'den-all-on-4',
+    section_group: 'Dental & Orthodontics',
+    procedure_name: 'All-on-4',
+    description:
+      'A fixed full arch of replacement teeth held on four implants placed in the jawbone, for an arch where most or all teeth are missing or failing. Dental implant surgery; every case is unique.',
+    visible: true,
+  },
+  {
     procedure_id: 'den-crowns',
     section_group: 'Dental & Orthodontics',
     procedure_name: 'Crowns',

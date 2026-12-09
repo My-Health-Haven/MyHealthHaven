@@ -5,8 +5,14 @@ import { ArrowRight, Mail } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { cls } from '@/components/paper/paperStyles';
 
-/* Until /dental exists, the dental links go to the dental group of the procedures index. */
-const DENTAL_HREF = '/procedures#dental';
+/* the hub, and one page per restoration, in the order of COPY.items */
+const DENTAL_HREF = '/dental';
+const ITEM_HREFS = [
+  '/dental-implants-cancun',
+  '/all-on-4-cancun',
+  '/dental-crowns-cancun',
+  '/veneers-cancun',
+];
 
 /*
  * Plain descriptions of the four restorations, no prices, no clinic claims: what
@@ -95,7 +101,12 @@ export default function DentalSection() {
                   <span aria-hidden='true' className='hp-tile hp-tile-teal' />
                   <div>
                     <p className='m-0 font-[family-name:var(--font-hh-display)] text-[1.25rem] leading-[1.25] text-[#1b4560]'>
-                      {item.name}
+                      <Link
+                        href={ITEM_HREFS[i]}
+                        className='text-inherit underline decoration-[rgba(27,69,96,0.3)] underline-offset-4 hover:decoration-[#1b4560]'
+                      >
+                        {item.name}
+                      </Link>
                     </p>
                     <p className={`${cls.body} mt-1`}>{item.body}</p>
                   </div>
