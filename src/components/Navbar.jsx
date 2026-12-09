@@ -90,7 +90,9 @@ const Navbar = () => {
       const box = header.getBoundingClientRect();
       const y = Math.max(0, box.top + box.height / 2);
       const navy = [0.15, 0.5, 0.85].filter((fx) => {
-        const under = document.elementsFromPoint(window.innerWidth * fx, y).find((el) => !header.contains(el));
+        const under = document
+          .elementsFromPoint(window.innerWidth * fx, y)
+          .find((el) => !header.contains(el));
         return Boolean(under && under.closest('.hp-navy, .hf-footer'));
       }).length;
       setUseInverseNav(navy >= 2);
@@ -184,7 +186,12 @@ const Navbar = () => {
             color='primary'
             component={Link}
             href='/estimate'
-            sx={{ bgcolor: '#00796b', boxShadow: 'none', '&:hover': { bgcolor: '#00695c', boxShadow: 'none' }, color: 'white' }}
+            sx={{
+              bgcolor: '#00796b',
+              boxShadow: 'none',
+              '&:hover': { bgcolor: '#00695c', boxShadow: 'none' },
+              color: 'white',
+            }}
           >
             {t('navbar.freeEstimate')}
           </Button>

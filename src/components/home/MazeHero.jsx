@@ -43,7 +43,8 @@ const COPY = {
     close: 'Close the video',
     savings: '30–60% below U.S. list prices',
     estimate: 'Get a free cost estimate',
-    still: 'Illustration from the MyHealth Haven film: one clear route leads a patient through a maze of unreadable signs to her Health Navigator, waiting at the exit.',
+    still:
+      'Illustration from the MyHealth Haven film: one clear route leads a patient through a maze of unreadable signs to her Health Navigator, waiting at the exit.',
     video: 'The MyHealth Haven story, 1 minute 54 seconds',
   },
   es: {
@@ -57,7 +58,8 @@ const COPY = {
     close: 'Cerrar el video',
     savings: '30–60% menos que los precios de lista en EE. UU.',
     estimate: 'Pida su presupuesto gratis',
-    still: 'Ilustración de la película de MyHealth Haven: un solo camino claro lleva a una paciente por un laberinto de letreros ilegibles hasta su Health Navigator, que la espera en la salida.',
+    still:
+      'Ilustración de la película de MyHealth Haven: un solo camino claro lleva a una paciente por un laberinto de letreros ilegibles hasta su Health Navigator, que la espera en la salida.',
     video: 'La historia de MyHealth Haven, 1 minuto 54 segundos',
   },
 };
@@ -119,7 +121,10 @@ export default function MazeHero() {
     const rect = win.getBoundingClientRect();
     if (rect.top < headerBottom + 8 || rect.bottom > window.innerHeight) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: window.scrollY + rect.top - headerBottom - 12, behavior: reduce ? 'auto' : 'smooth' });
+      window.scrollTo({
+        top: window.scrollY + rect.top - headerBottom - 12,
+        behavior: reduce ? 'auto' : 'smooth',
+      });
     }
     setPlaying(true);
     film.play().catch(() => {});
@@ -134,7 +139,10 @@ export default function MazeHero() {
   };
 
   return (
-    <section aria-labelledby='hh-hero-title' className={`hh-hero ${display.variable} relative overflow-hidden`}>
+    <section
+      aria-labelledby='hh-hero-title'
+      className={`hh-hero ${display.variable} relative overflow-hidden`}
+    >
       <style>{HERO_CSS}</style>
       <div className='mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-6 px-4 pb-8 pt-5 sm:px-8 md:pb-14 md:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] lg:gap-12 lg:px-12 lg:pb-16 lg:pt-14'>
         {/* the words: first in the source so keyboard focus reaches the buttons before the film */}
@@ -148,15 +156,37 @@ export default function MazeHero() {
             <span className='block'>{t.before}</span>
             <span className='relative inline-block'>
               {t.emphasis}
-              <svg aria-hidden='true' viewBox='0 0 300 18' preserveAspectRatio='none' className='hh-underline absolute -bottom-[0.22em] left-0 h-[0.34em] w-full overflow-visible'>
+              <svg
+                aria-hidden='true'
+                viewBox='0 0 300 18'
+                preserveAspectRatio='none'
+                className='hh-underline absolute -bottom-[0.22em] left-0 h-[0.34em] w-full overflow-visible'
+              >
                 <g className='hh-felt'>
-                  <path d='M3 11c40-8 70 4 104-2s58-9 92-3 60 6 98-4' pathLength='1' fill='none' stroke='#2fa8b0' strokeWidth='7.5' strokeLinecap='round' />
-                  <path d='M6 9.6c40-8 70 4 102-2s58-9 92-3 58 6 96-4' pathLength='1' fill='none' stroke='#71cfcf' strokeOpacity='.55' strokeWidth='1.6' strokeLinecap='round' />
+                  <path
+                    d='M3 11c40-8 70 4 104-2s58-9 92-3 60 6 98-4'
+                    pathLength='1'
+                    fill='none'
+                    stroke='#2fa8b0'
+                    strokeWidth='7.5'
+                    strokeLinecap='round'
+                  />
+                  <path
+                    d='M6 9.6c40-8 70 4 102-2s58-9 92-3 58 6 96-4'
+                    pathLength='1'
+                    fill='none'
+                    stroke='#71cfcf'
+                    strokeOpacity='.55'
+                    strokeWidth='1.6'
+                    strokeLinecap='round'
+                  />
                 </g>
               </svg>
             </span>
           </h1>
-          <p className='hh-rise hh-rise-2 mb-0 mt-5 max-w-[34rem] [text-wrap:pretty] text-[1.0625rem] leading-[1.55] text-[#445e6e] sm:text-[1.1875rem]'>{t.sub}</p>
+          <p className='hh-rise hh-rise-2 mb-0 mt-5 max-w-[34rem] [text-wrap:pretty] text-[1.0625rem] leading-[1.55] text-[#445e6e] sm:text-[1.1875rem]'>
+            {t.sub}
+          </p>
 
           <div className='hh-rise hh-rise-3 mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
             <Link
@@ -178,7 +208,10 @@ export default function MazeHero() {
 
           <p className='hh-rise hh-rise-4 mb-0 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-0 border-t border-solid border-[rgba(27,69,96,0.16)] pt-5 text-[0.9375rem] font-medium text-[#1b4560]'>
             <span className='inline-flex items-center gap-2'>
-              <BadgeDollarSign aria-hidden='true' className='size-[1.15rem] shrink-0 text-[#8e24aa]' />
+              <BadgeDollarSign
+                aria-hidden='true'
+                className='size-[1.15rem] shrink-0 text-[#8e24aa]'
+              />
               {t.savings}
             </span>
             <Link
@@ -212,8 +245,21 @@ export default function MazeHero() {
                 aria-label={t.playStill}
                 className='group absolute inset-0 block h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-6px] focus-visible:outline-[#1b4560]'
               >
-                <img className='hh-still' src='/hero/maze-before.webp' alt='' width={1600} height={900} fetchPriority='high' />
-                <img className='hh-still hh-path-found' src='/hero/maze-path.webp' alt={t.still} width={1600} height={900} />
+                <img
+                  className='hh-still'
+                  src='/hero/maze-before.webp'
+                  alt=''
+                  width={1600}
+                  height={900}
+                  fetchPriority='high'
+                />
+                <img
+                  className='hh-still hh-path-found'
+                  src='/hero/maze-path.webp'
+                  alt={t.still}
+                  width={1600}
+                  height={900}
+                />
                 {/* on the empty space at the top left, above the maze */}
                 <span className='hh-play-badge absolute left-3 top-3 inline-flex items-center gap-2.5 rounded-full bg-[rgba(255,255,255,0.92)] py-1.5 pl-1.5 pr-3.5 text-[0.9375rem] font-semibold text-[#1b4560] shadow-[0_4px_14px_-6px_rgba(70,50,30,0.45)] sm:left-4 sm:top-4 sm:py-2 sm:pl-2 sm:pr-4'>
                   <span className='grid size-8 place-items-center rounded-full bg-[#00796b] text-white sm:size-9'>
@@ -239,7 +285,6 @@ export default function MazeHero() {
             ) : null}
           </div>
         </div>
-
       </div>
     </section>
   );

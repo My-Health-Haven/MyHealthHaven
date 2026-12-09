@@ -13,7 +13,14 @@ import { frameSrcSet } from './parts';
  *
  * labels: { play, video, close } in the page's language; duration: '2:10'.
  */
-export default function VideoWindow({ src, poster, duration, labels, sizes = '(min-width: 1024px) 1000px, 100vw', className = '' }) {
+export default function VideoWindow({
+  src,
+  poster,
+  duration,
+  labels,
+  sizes = '(min-width: 1024px) 1000px, 100vw',
+  className = '',
+}) {
   const [playing, setPlaying] = useState(false);
   const windowRef = useRef(null);
   const filmRef = useRef(null);
@@ -28,7 +35,10 @@ export default function VideoWindow({ src, poster, duration, labels, sizes = '(m
     const rect = win.getBoundingClientRect();
     if (rect.top < headerBottom + 8 || rect.bottom > window.innerHeight) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: window.scrollY + rect.top - headerBottom - 12, behavior: reduce ? 'auto' : 'smooth' });
+      window.scrollTo({
+        top: window.scrollY + rect.top - headerBottom - 12,
+        behavior: reduce ? 'auto' : 'smooth',
+      });
     }
     setPlaying(true);
     film.play().catch(() => {});
@@ -63,7 +73,17 @@ export default function VideoWindow({ src, poster, duration, labels, sizes = '(m
             aria-label={labels.play}
             className='absolute inset-0 block h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-6px] focus-visible:outline-[#1b4560]'
           >
-            <img className='hp-still' src={poster} srcSet={frameSrcSet(poster)} sizes={sizes} alt='' width={1600} height={900} loading='lazy' decoding='async' />
+            <img
+              className='hp-still'
+              src={poster}
+              srcSet={frameSrcSet(poster)}
+              sizes={sizes}
+              alt=''
+              width={1600}
+              height={900}
+              loading='lazy'
+              decoding='async'
+            />
             <span className='hp-play-badge absolute left-3 top-3 inline-flex items-center gap-2.5 rounded-full bg-[rgba(255,255,255,0.92)] py-1.5 pl-1.5 pr-3.5 text-[0.9375rem] font-semibold text-[#1b4560] shadow-[0_4px_14px_-6px_rgba(70,50,30,0.45)] sm:left-4 sm:top-4 sm:py-2 sm:pl-2 sm:pr-4'>
               <span className='grid size-8 place-items-center rounded-full bg-[#00796b] text-white sm:size-9'>
                 <Play aria-hidden='true' className='size-4 translate-x-[1px] fill-current' />

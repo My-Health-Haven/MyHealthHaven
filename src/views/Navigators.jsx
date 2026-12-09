@@ -59,7 +59,10 @@ const Navigators = () => {
 
   const list = t('navigatorsPage.whatTheyDoList');
   const notes = t('navigatorsPage.whatTheyDoDescriptions');
-  const item = (i) => ({ title: Array.isArray(list) ? list[i] : '', body: Array.isArray(notes) ? notes[i] : '' });
+  const item = (i) => ({
+    title: Array.isArray(list) ? list[i] : '',
+    body: Array.isArray(notes) ? notes[i] : '',
+  });
   /* the Navigator (the advocate, the single point of contact, always reachable) */
   const card = [0, 1, 7].map(item).filter((x) => x.title);
   /* what the Navigator does, in the list's own order */
@@ -67,7 +70,8 @@ const Navigators = () => {
 
   const title = t('navigatorsPage.title');
   const head = HERO_HEAD[lang];
-  const heroSplit = typeof title === 'string' && title.startsWith(head) && title.length > head.length;
+  const heroSplit =
+    typeof title === 'string' && title.startsWith(head) && title.length > head.length;
 
   const whatTitle = t('navigatorsPage.whatYouGetTitle');
   const whatParts = splitAt(whatTitle, STEP_WORDS[lang]);
@@ -81,7 +85,11 @@ const Navigators = () => {
     whatTitle
   );
 
-  const indicators = [t('navigatorsPage.indicatorCompassionate'), t('navigatorsPage.indicatorAdvocate'), t('navigatorsPage.indicatorTrusted')];
+  const indicators = [
+    t('navigatorsPage.indicatorCompassionate'),
+    t('navigatorsPage.indicatorAdvocate'),
+    t('navigatorsPage.indicatorTrusted'),
+  ];
   const closer = t('navigatorsPage.meetCloser');
   const closerLines = typeof closer === 'string' ? closer.split(/(?<=\.)\s+/) : [closer];
 
@@ -138,7 +146,10 @@ const Navigators = () => {
             </h2>
             <p className={cls.lead}>{t('navigatorsPage.meetDesc')}</p>
           </div>
-          <div data-reveal='slot' className='lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center'>
+          <div
+            data-reveal='slot'
+            className='lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center'
+          >
             <VideoWindow
               src='/Meet Your Health Navigator.mp4'
               poster='/pages/navigators-table.webp'
@@ -149,7 +160,10 @@ const Navigators = () => {
           </div>
           <div className='lg:col-start-1 lg:row-start-2'>
             <TileList items={indicators.filter(Boolean)} />
-            <p data-reveal='rise' className='mb-0 mt-9 border-0 border-t border-solid border-[rgba(27,69,96,0.16)] pt-6 font-[family-name:var(--font-hh-display)] text-[1.375rem] leading-[1.3] text-[#1b4560] sm:text-[1.5rem]'>
+            <p
+              data-reveal='rise'
+              className='mb-0 mt-9 border-0 border-t border-solid border-[rgba(27,69,96,0.16)] pt-6 font-[family-name:var(--font-hh-display)] text-[1.375rem] leading-[1.3] text-[#1b4560] sm:text-[1.5rem]'
+            >
               {closerLines.map((line, i) => (
                 <span key={i} className='block'>
                   {line}
@@ -168,7 +182,9 @@ const Navigators = () => {
             <h2 id='nav-close-title' className={`${cls.h2} text-[#f4eee5]`}>
               {finalHeading}
             </h2>
-            <p className='mb-0 mt-5 max-w-[36rem] text-[1.0625rem] leading-[1.6] text-[#d3dde2] [text-wrap:pretty] sm:text-[1.1875rem]'>{t('navigatorsPage.finalCtaDesc')}</p>
+            <p className='mb-0 mt-5 max-w-[36rem] text-[1.0625rem] leading-[1.6] text-[#d3dde2] [text-wrap:pretty] sm:text-[1.1875rem]'>
+              {t('navigatorsPage.finalCtaDesc')}
+            </p>
             <div className='mt-9'>
               <Link
                 href='/schedule'

@@ -27,11 +27,27 @@ const ICONS = {
 };
 
 const SOCIALS = [
-  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/my.healthhaven?igsh=MTBnZzhlM3ozbWtxeg%3D%3D&utm_source=qr' },
+  {
+    key: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/my.healthhaven?igsh=MTBnZzhlM3ozbWtxeg%3D%3D&utm_source=qr',
+  },
   { key: 'x', label: 'X', href: 'https://x.com/myhealthhaven1?s=21' },
-  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61586308873245&mibextid=LQQJ4d' },
-  { key: 'youtube', label: 'YouTube', href: 'https://youtube.com/@my.health.haven1?si=-SiWbDZCe2FhLvl5' },
-  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/my-health-haven/?viewAsMember=true' },
+  {
+    key: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61586308873245&mibextid=LQQJ4d',
+  },
+  {
+    key: 'youtube',
+    label: 'YouTube',
+    href: 'https://youtube.com/@my.health.haven1?si=-SiWbDZCe2FhLvl5',
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/my-health-haven/?viewAsMember=true',
+  },
   { key: 'tiktok', label: 'TikTok', href: TIKTOK_URL },
 ];
 
@@ -75,7 +91,12 @@ function FooterLink({ href, children, external, onClick, className = '' }) {
   const cls = `hf-link inline-flex min-h-11 items-center py-1 text-[0.9375rem] leading-[1.4] lg:min-h-0 ${className}`;
   if (external || href.startsWith('mailto:')) {
     return (
-      <a href={href} onClick={onClick} className={cls} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <a
+        href={href}
+        onClick={onClick}
+        className={cls}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
         {children}
       </a>
     );
@@ -90,10 +111,17 @@ function FooterLink({ href, children, external, onClick, className = '' }) {
 function Column({ id, title, children, className = '' }) {
   return (
     <div className={className}>
-      <h2 id={id} className='m-0 font-[family-name:var(--font-hh-display)] text-[1.25rem] font-normal leading-[1.2] text-[#f4eee5]'>
+      <h2
+        id={id}
+        className='m-0 font-[family-name:var(--font-hh-display)] text-[1.25rem] font-normal leading-[1.2] text-[#f4eee5]'
+      >
         {title}
       </h2>
-      <div role='list' aria-labelledby={id} className='mt-3 flex flex-col gap-0.5 lg:mt-4 lg:gap-2.5'>
+      <div
+        role='list'
+        aria-labelledby={id}
+        className='mt-3 flex flex-col gap-0.5 lg:mt-4 lg:gap-2.5'
+      >
         {children}
       </div>
     </div>
@@ -178,29 +206,44 @@ const Footer = () => {
         <div className='grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-20'>
           {/* who we are, and where */}
           <div>
-            <Link href='/' aria-label={footerCopy.home} className='inline-flex items-center gap-3.5 rounded-full no-underline'>
+            <Link
+              href='/'
+              aria-label={footerCopy.home}
+              className='inline-flex items-center gap-3.5 rounded-full no-underline'
+            >
               <span className='hf-badge grid size-14 shrink-0 place-items-center rounded-full'>
                 <Image src='/logo.png' width={36} height={32} alt='' />
               </span>
-              <span className='font-[family-name:var(--font-hh-display)] text-[1.625rem] leading-none text-[#f4eee5]'>MyHealth Haven</span>
+              <span className='font-[family-name:var(--font-hh-display)] text-[1.625rem] leading-none text-[#f4eee5]'>
+                MyHealth Haven
+              </span>
             </Link>
-            <p className='hf-muted mb-0 mt-6 max-w-[30rem] text-[1rem] leading-[1.6] text-[#c6d3da]'>{footerCopy.slogan}</p>
-            <p className='hf-muted mb-0 mt-3 max-w-[30rem] text-[1rem] leading-[1.6] text-[#c6d3da]'>{footerCopy.subSlogan}</p>
+            <p className='hf-muted mb-0 mt-6 max-w-[30rem] text-[1rem] leading-[1.6] text-[#c6d3da]'>
+              {footerCopy.slogan}
+            </p>
+            <p className='hf-muted mb-0 mt-3 max-w-[30rem] text-[1rem] leading-[1.6] text-[#c6d3da]'>
+              {footerCopy.subSlogan}
+            </p>
 
             <address
               itemScope
               itemType='https://schema.org/PostalAddress'
               className='hf-slip mt-7 inline-block max-w-full rounded-[6px] px-6 py-5 not-italic'
             >
-              <span className='block text-[0.875rem] font-semibold text-[#3f5868]'>{footerCopy.addressLabel}</span>
-              <span itemProp='name' className='mt-1.5 block font-[family-name:var(--font-hh-display)] text-[1.125rem] leading-[1.3] text-[#1b4560]'>
+              <span className='block text-[0.875rem] font-semibold text-[#3f5868]'>
+                {footerCopy.addressLabel}
+              </span>
+              <span
+                itemProp='name'
+                className='mt-1.5 block font-[family-name:var(--font-hh-display)] text-[1.125rem] leading-[1.3] text-[#1b4560]'
+              >
                 My Health Haven Management, LLC
               </span>
               <span className='mt-1 block text-[0.9375rem] leading-[1.55] text-[#3f5868]'>
                 <span itemProp='streetAddress'>30 N Gould St, Ste R</span>
                 <br />
-                <span itemProp='addressLocality'>Sheridan</span>, <span itemProp='addressRegion'>WY</span>{' '}
-                <span itemProp='postalCode'>82801</span>
+                <span itemProp='addressLocality'>Sheridan</span>,{' '}
+                <span itemProp='addressRegion'>WY</span> <span itemProp='postalCode'>82801</span>
                 <br />
                 <span itemProp='addressCountry'>{footerCopy.addressCountry}</span>
               </span>
@@ -249,13 +292,21 @@ const Footer = () => {
                 </FooterLink>
               </div>
               <div role='listitem'>
-                <FooterLink href={`mailto:${HEALTH_NAVIGATOR_EMAIL}`} onClick={handleEmailClick} className='[overflow-wrap:anywhere]'>
+                <FooterLink
+                  href={`mailto:${HEALTH_NAVIGATOR_EMAIL}`}
+                  onClick={handleEmailClick}
+                  className='[overflow-wrap:anywhere]'
+                >
                   {HEALTH_NAVIGATOR_EMAIL}
                 </FooterLink>
               </div>
             </Column>
 
-            <div role='list' aria-label={footerCopy.social} className='col-span-2 flex flex-wrap gap-2.5 sm:col-span-3'>
+            <div
+              role='list'
+              aria-label={footerCopy.social}
+              className='col-span-2 flex flex-wrap gap-2.5 sm:col-span-3'
+            >
               {SOCIALS.map((s) => (
                 <div role='listitem' key={s.key}>
                   <a
@@ -266,7 +317,11 @@ const Footer = () => {
                     title={s.label}
                     className='hf-social grid size-11 place-items-center rounded-full no-underline'
                   >
-                    <svg aria-hidden='true' viewBox='0 0 24 24' className='size-[18px] fill-current'>
+                    <svg
+                      aria-hidden='true'
+                      viewBox='0 0 24 24'
+                      className='size-[18px] fill-current'
+                    >
                       <path d={ICONS[s.key]} />
                     </svg>
                   </a>
@@ -278,7 +333,9 @@ const Footer = () => {
 
         {/* the small print */}
         <div className='mt-12 border-0 border-t border-solid border-[rgba(244,238,229,0.16)] pt-7 lg:mt-16'>
-          <p className='hf-muted m-0 max-w-[62rem] text-[0.8125rem] leading-[1.6] text-[#a9bcc7]'>{footerCopy.legalDisclaimer}</p>
+          <p className='hf-muted m-0 max-w-[62rem] text-[0.8125rem] leading-[1.6] text-[#a9bcc7]'>
+            {footerCopy.legalDisclaimer}
+          </p>
           <div className='mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
             <p className='hf-muted m-0 text-[0.875rem] text-[#a9bcc7]'>{copyrightText}</p>
             <nav aria-label={footerCopy.legal} className='flex flex-wrap gap-x-6'>
