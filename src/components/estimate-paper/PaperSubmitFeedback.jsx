@@ -38,7 +38,7 @@ export function ErrorSlip({ message, attempt }) {
 }
 
 /* the request went out: the note replaces the emptied fields, with a way back */
-export function SuccessNote({ againLabel, onAgain }) {
+export function SuccessNote({ againLabel, onAgain, idPrefix = 'estimate' }) {
   const { t } = useLanguage();
   const ref = useRef(null);
   useEffect(() => {
@@ -48,7 +48,7 @@ export function SuccessNote({ againLabel, onAgain }) {
 
   const again = () => {
     onAgain();
-    window.requestAnimationFrame(() => document.getElementById('estimate-name')?.focus());
+    window.requestAnimationFrame(() => document.getElementById(`${idPrefix}-name`)?.focus());
   };
 
   return (

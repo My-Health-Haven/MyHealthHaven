@@ -143,6 +143,67 @@ describe('POST /api/estimate: successful submission', () => {
     expect(leadKey.replace(/-lead$/, '')).toBe(confirmKey.replace(/-confirm$/, ''));
   });
 
+  it('puts the landing page, UTM tags and gclid in the lead email only', async () => {
+    const res = await POST(
+      makeRequest(
+        {
+          ...validPayload,
+          landing_page: '/estimate',
+          utm_source: 'google',
+          utm_medium: 'cpc',
+          utm_campaign: 'dfw-dental\u0007-q1',
+          utm_term: '',
+          utm_content: 'ad <b>1</b>',
+          gclid: 'Cj0KCQiA_abc-123',
+        },
+        { 'x-forwarded-for': '198.51.100.3' }
+      )
+    );
+    expect(res.status).toBe(200);
+    const [leadCall, confirmCall] = global.fetch.mock.calls;
+    const lead = JSON.parse(leadCall[1].body);
+    const confirm = JSON.parse(confirmCall[1].body);
+
+    expect(lead.text).toContain('Landing page: /estimate');
+    expect(lead.text).toContain('UTM source: google');
+    expect(lead.text).toContain('UTM medium: cpc');
+    expect(lead.text).toContain('UTM campaign: dfw-dental-q1');
+    expect(lead.text).toContain('gclid: Cj0KCQiA_abc-123');
+    expect(lead.text).not.toContain('UTM term');
+    expect(lead.html).toContain('ad &lt;b&gt;1&lt;/b&gt;');
+    expect(lead.html).toContain('Landing page');
+
+    for (const value of ['/estimate', 'google', 'cpc', 'Cj0KCQiA_abc-123', 'Landing page']) {
+      expect(confirm.html).not.toContain(value);
+      expect(confirm.text).not.toContain(value);
+    }
+  });
+
+  it('drops an off-site landing page and a malformed gclid, and says when nothing was captured', async () => {
+    await POST(
+      makeRequest(
+        { ...validPayload, landing_page: '//evil.example/x', gclid: 'abc"><script>' },
+        { 'x-forwarded-for': '198.51.100.4' }
+      )
+    );
+    const lead = JSON.parse(global.fetch.mock.calls[0][1].body);
+    expect(lead.text).toContain('Landing page: not captured');
+    expect(lead.text).not.toContain('gclid');
+    expect(lead.text).not.toContain('evil.example');
+
+    global.fetch.mockClear();
+    await POST(
+      makeRequest(
+        { ...validPayload, landing_page: 'https://x.example/' },
+        {
+          'x-forwarded-for': '198.51.100.5',
+        }
+      )
+    );
+    const second = JSON.parse(global.fetch.mock.calls[0][1].body);
+    expect(second.text).toContain('Landing page: not captured');
+  });
+
   it('still succeeds when the confirmation email fails (best-effort)', async () => {
     global.fetch = vi
       .fn()
