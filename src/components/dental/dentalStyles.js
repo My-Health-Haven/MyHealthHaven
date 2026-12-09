@@ -15,9 +15,10 @@ export const DENTAL_CSS = `
 
 /* the patient's case, step by step: luggage tags along a felt path (down the
    page on a phone and a laptop, across it on a wide screen) */
-.hh-route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin: 0; padding: 0; }
-.hh-route::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; border-left: 3px dashed #2fa8b0; transform-origin: top; }
+.hh-route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 0; }
+/* phones and tablets: one dashed segment from each pin to the next, so the line ends at the last pin */
 .hh-stop { position: relative; padding-left: 64px; }
+.hh-stop:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: -28px; border-left: 3px dashed #2fa8b0; transform-origin: top; }
 .hh-pin { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #2fa8b0; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,60,70,.25), 0 6px 14px -8px rgba(0,60,70,.7); }
 .hh-pin svg { width: 22px; height: 22px; }
 .hh-pin-home { background: #1b4560; }
@@ -26,8 +27,9 @@ export const DENTAL_CSS = `
 .hh-tag::before { content: ""; position: absolute; top: 16px; right: 18px; width: 12px; height: 12px; border-radius: 50%; background: #f4eee5; box-shadow: inset 0 1px 2px rgba(70,50,30,.35); }
 @media (min-width: 1280px) {
   .hh-route { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 22px; padding-top: 76px; }
-  .hh-route::before { left: 10%; right: 10%; top: 22px; bottom: auto; border-left: 0; border-top: 3px dashed #2fa8b0; transform-origin: left; }
+  .hh-route::before { content: ""; position: absolute; left: 10%; right: 10%; top: 22px; border-top: 3px dashed #2fa8b0; transform-origin: left; }
   .hh-stop { padding-left: 0; }
+  .hh-stop:not(:last-child)::after { content: none; }
   .hh-pin { left: 50%; top: -76px; transform: translateX(-50%); }
 }
 
@@ -41,10 +43,14 @@ body:has(.hh-quote-bar[data-on]) .hh-consent { bottom: 88px !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hh-quote-bar { transition: opacity .25s ease, transform .35s var(--hp-ease, ease); }
-  .hp-body [data-reveal='route']::before { transition: transform 1.2s cubic-bezier(.65,.05,.25,1) .2s; }
-  .hp-body [data-reveal='route'][data-armed]:not([data-in])::before { transform: scaleY(0); }
+  .hp-body [data-reveal='route'] .hh-stop::after { transition: transform .45s cubic-bezier(.65,.05,.25,1) .2s; }
+  .hp-body [data-reveal='route'] .hh-stop:nth-child(2)::after { transition-delay: .55s; }
+  .hp-body [data-reveal='route'] .hh-stop:nth-child(3)::after { transition-delay: .9s; }
+  .hp-body [data-reveal='route'] .hh-stop:nth-child(4)::after { transition-delay: 1.25s; }
+  .hp-body [data-reveal='route'][data-armed]:not([data-in]) .hh-stop::after { transform: scaleY(0); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
+  .hp-body [data-reveal='route']::before { transition: transform 1.2s cubic-bezier(.65,.05,.25,1) .2s; }
   .hp-body [data-reveal='route'][data-armed]:not([data-in])::before { transform: scaleX(0); }
 }
 @media (forced-colors: active) {
